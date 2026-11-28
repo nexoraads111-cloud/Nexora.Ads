@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { LANGS, dict } from '@/components/i18n';
+import { applyAppData, useAppSite } from '@/components/appData';
 import NexoraChat from '@/components/NexoraChat';
 
 const MONO_URL = 'https://send.monobank.ua/jar/A5b5mA3d2';
@@ -17,7 +18,7 @@ const TRUST_AVATARS = [
   '/Public/Image/avatars/a5.png',
 ];
 
-function useReveal(lang) {
+function useReveal(lang, dataKey) {
   useEffect(() => {
     const mark = () => {
       document.querySelectorAll('.reveal').forEach((n) => n.classList.add('in'));
@@ -41,7 +42,7 @@ function useReveal(lang) {
       window.cancelAnimationFrame(id);
       io.disconnect();
     };
-  }, [lang]);
+  }, [lang, dataKey]);
 }
 
 function normalizeReview(r) {
@@ -151,7 +152,9 @@ function readInitialTheme() {
 
 export default function PremiumSite() {
   const [lang, setLang] = useState(readInitialLang);
-  const t = dict[lang] || dict.uk;
+  const appSite = useAppSite();
+  const baseT = dict[lang] || dict.uk;
+  const t = useMemo(() => applyAppData(baseT, appSite, lang), [baseT, appSite, lang]);
   const [theme, setTheme] = useState(readInitialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
@@ -167,7 +170,7 @@ export default function PremiumSite() {
   });
   const portfolioRef = useRef(null);
   const reviews = useReviews(t.demoReviews);
-  useReveal(lang);
+  useReveal(lang, appSite);
 
   const changeLang = (code) => {
     setLang(code);
@@ -518,14 +521,16 @@ export default function PremiumSite() {
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
                 <b className="price">{s.price}</b>
-                <ul>
-                  {s.items.map((it) => (
-                    <li key={it}>
-                      <i className="fa-solid fa-check" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
+                {s.items?.length ? (
+                  <ul>
+                    {s.items.map((it) => (
+                      <li key={it}>
+                        <i className="fa-solid fa-check" />
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 <button type="button" className="btn-primary" onClick={() => openOrder(s.id)}>
                   {s.cta}
                 </button>
@@ -571,16 +576,16 @@ export default function PremiumSite() {
           <div className="pf-track" ref={portfolioRef}>
             {t.projects.map((p) => (
               <article key={p.name} className="pf-card reveal">
-                <div className="pf-media">
-                  <img src={p.img} alt={p.name} loading="lazy" />
-                </div>
+                <div className="pf-media">{p.img ? <img src={p.img} alt={p.name} loading="lazy" /> : null}</div>
                 <div className="pf-meta">
-                  <span>{p.tag}</span>
+                  {p.tag ? <span>{p.tag}</span> : null}
                   <h3>{p.name}</h3>
-                  <p>{p.text}</p>
-                  <a href={p.href} target="_blank" rel="noopener noreferrer">
-                    {t.viewProject} →
-                  </a>
+                  {p.text ? <p>{p.text}</p> : null}
+                  {p.href ? (
+                    <a href={p.href} target="_blank" rel="noopener noreferrer">
+                      {t.viewProject} →
+                    </a>
+                  ) : null}
                 </div>
               </article>
             ))}
