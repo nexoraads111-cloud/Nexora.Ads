@@ -1145,6 +1145,7 @@ main,
   gap: 18px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  overflow-anchor: none;
   padding-bottom: 8px;
   scrollbar-width: none;
 }

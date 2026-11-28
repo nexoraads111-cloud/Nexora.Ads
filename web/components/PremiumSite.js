@@ -172,6 +172,11 @@ export default function PremiumSite() {
   const reviews = useReviews(t.demoReviews);
   useReveal(lang, appSite);
 
+  // Работы из приложения добавляются в начало ленты — не даём браузеру «уехать» ко второй карточке.
+  useEffect(() => {
+    if (portfolioRef.current) portfolioRef.current.scrollLeft = 0;
+  }, [appSite]);
+
   const changeLang = (code) => {
     setLang(code);
     try {
