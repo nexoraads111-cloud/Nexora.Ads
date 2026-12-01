@@ -55,3 +55,18 @@ jobs:
           git diff --staged --quiet && echo "No changes to deploy" && exit 0
           git commit -m "Deploy site to GitHub Pages root"
           git push
+      - name: Publish static build to hostinger-static (Hostinger auto-deploy)
+        run: |
+          set -e
+          rm -rf /tmp/hostinger && mkdir -p /tmp/hostinger/dist
+          cp -r web/out/. /tmp/hostinger/dist/
+          rm -f /tmp/hostinger/dist/CNAME /tmp/hostinger/dist/.nojekyll
+          printf 'ErrorDocument 404 /404.html\nOptions -Indexes\n' > /tmp/hostinger/dist/.htaccess
+          printf '%s\n' '{' '  "name": "nexoraads-static",' '  "version": "1.0.0",' '  "private": true,' '  "scripts": { "build": "echo static-site-nothing-to-build" }' '}' > /tmp/hostinger/package.json
+          cd /tmp/hostinger
+          git init -q -b hostinger-static
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Static build for Hostinger from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" hostinger-static

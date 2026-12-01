@@ -34,9 +34,10 @@ cd web && npm install && npm run build
 
 Це **статичний** сайт (`output: 'export'` у `web/next.config.mjs`). Node.js-режим Hostinger для Next.js
 підміняє `output` на `standalone`, тому `out/` не створюється, а збірка падає з
-«No output directory found». Не розгортайте цей репозиторій як Node.js-додаток —
-завантажте вміст `out/` (тобто файли з кореня цього репозиторію без `web/`, `.github/`,
-`google-apps-script/`) у `public_html` через File Manager.
+«No output directory found». Тому Hostinger **не збирає** `main`: GitHub Action після кожної збірки
+публікує готовий сайт у гілку `hostinger-static` (папка `dist/` + мінімальний `package.json`),
+а Hostinger автоматично розгортає саме цю гілку (Output directory = `dist`, Application type = Vite).
+Не перемикайте автодеплой Hostinger назад на `main`.
 
 ## Настройка Google Apps Script
 
