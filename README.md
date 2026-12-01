@@ -27,6 +27,16 @@ GitHub → Settings → Pages → Source: **GitHub Actions**
 cd web && npm install && npm run build
 ```
 
+Готовий статичний сайт (`web/out/`) також лежить у корені репозиторію — його збирає GitHub Action.
+
+### Hostinger
+
+Це **статичний** сайт (`output: 'export'` у `web/next.config.mjs`). Node.js-режим Hostinger для Next.js
+підміняє `output` на `standalone`, тому `out/` не створюється, а збірка падає з
+«No output directory found». Не розгортайте цей репозиторій як Node.js-додаток —
+завантажте вміст `out/` (тобто файли з кореня цього репозиторію без `web/`, `.github/`,
+`google-apps-script/`) у `public_html` через File Manager.
+
 ## Настройка Google Apps Script
 
 См. `google-apps-script/README.md`
