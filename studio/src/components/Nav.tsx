@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { CONTACT, LANGS } from '@/lib/content';
+import { BRAND, CONTACT, LANGS } from '@/lib/content';
 import { useIsoLayoutEffect, useStudio } from './studio-context';
 
 const MENU_ORIGIN = 'calc(100% - 44px) 44px';
@@ -121,9 +121,10 @@ export default function Nav() {
   return (
     <>
       <header className="nav" ref={nav}>
-        <a className="logo" href="#top" onClick={go('#top')} aria-label="Nexora Ads">
+        <a className="logo" href="#top" onClick={go('#top')} aria-label={BRAND.full}>
           <i />
-          Nexora<span>Ads</span>
+          {BRAND.name}
+          <span>{BRAND.suffix}</span>
         </a>
         <nav className="nav-links" aria-label="Main">
           {links.map((l) => (

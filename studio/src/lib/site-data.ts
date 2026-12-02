@@ -56,6 +56,9 @@ const MATCHERS: [ServiceId, RegExp][] = [
   ['redesign', /редизайн|redesign/i],
 ];
 
+/** В студии нет рекламных услуг: если такая позиция придёт из приложения, на сайт она не попадает. */
+const ADS = /реклам|advert|\bads\b|таргет|\bppc\b|контекстн/i;
+
 const s = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const http = (v: unknown): string => (typeof v === 'string' && /^https?:\/\//i.test(v.trim()) ? v.trim() : '');
 const norm = (v: string): string => v.toLowerCase().replace(/[^a-z0-9а-яіїєґ]+/gi, '');
@@ -71,6 +74,7 @@ function mergeServices(raw: unknown): ServiceData[] {
     const name = s(r.name, 80);
     const price = Number(r.price);
     if (!name || !Number.isFinite(price) || price < 0) return;
+    if (ADS.test(`${name} ${s(r.description, 300)}`)) return;
     const hit = MATCHERS.find(([id, re]) => !used.has(id) && re.test(name));
     if (hit) used.add(hit[0]);
     out.push({
@@ -91,7 +95,7 @@ function mergeProjects(raw: unknown): ProjectData[] {
   list.forEach((item: unknown, i: number) => {
     const r = (item ?? {}) as Record<string, unknown>;
     const name = s(r.title, 80);
-    if (!name) return;
+    if (!name || ADS.test(`${name} ${s(r.description, 300)}`)) return;
     const old = DEFAULT_PROJECTS.find((p) => norm(p.name) === norm(name));
     fresh.push({
       key: `app-${i}`,

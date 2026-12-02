@@ -6,8 +6,11 @@ export const LANGS: { code: Lang; label: string }[] = [
   { code: 'ru', label: 'RU' },
 ];
 
+/** Название студии в одном месте: меняется здесь, и везде на сайте. */
+export const BRAND = { name: 'Nexora', suffix: 'Studio', full: 'Nexora Studio' };
+
 export const CONTACT = {
-  email: 'nexora.ads111@gmail.com',
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'nexora.ads111@gmail.com',
   phones: ['+380 99 522 8560', '+380 95 076 1194'],
   privacyUrl: 'https://nexoraads.online/privacy/',
 };
@@ -18,37 +21,41 @@ export const SERVICE_IDS: ServiceId[] = ['landing', 'business', 'store', 'redesi
 const uk = {
   htmlLang: 'uk',
   nav: { services: 'Послуги', work: 'Роботи', process: 'Процес', contact: 'Контакт', start: 'Почати проєкт', menu: 'Меню', close: 'Закрити' },
-  loader: { label: 'NexoraAds · веб-студія', states: ['Готуємо шрифти', 'Завантажуємо роботи', 'Збираємо 3D-сцену', 'Майже готово'], enter: 'Входимо' },
+  loader: { label: 'Nexora · веб-студія', states: ['Готуємо шрифти', 'Завантажуємо роботи', 'Збираємо 3D-сцену', 'Майже готово'], enter: 'Входимо' },
   hero: {
-    kicker: 'Веб-студія NexoraAds',
+    kicker: 'Веб-студія Nexora',
+    status: 'Приймаємо нові проєкти',
     l1: 'Сайти,',
     l2a: 'що',
     l2em: 'продають',
-    lead: 'Сучасний дизайн, швидке завантаження та продумана структура. Створюємо сайти, які допомагають бізнесу виглядати професійно в інтернеті.',
+    lead: 'Сучасний дизайн, швидке завантаження і зрозуміла структура. Робимо сайти, з яких клієнти доходять до заявки.',
     cta: 'Почати проєкт',
     cta2: 'Дивитись роботи',
-    scroll: 'Прокрутіть',
-    badge: 'NEXORA ADS • WEB STUDIO • DESIGN • CODE • ',
-    status: 'Приймаємо нові проєкти',
+    perks: ['Ціни від €100', 'UA · EN · RU', 'Мобільна версія'],
+    trust: 'Живі сайти клієнтів',
   },
   manifesto: {
     label: 'Підхід',
-    text: 'Ми будуємо сайти як продукт, а не як візитку. Чистий дизайн, швидке завантаження і продумана структура: щоб відвідувач дійшов до заявки, а не загубився на півдорозі.',
-    facts: ['4 формати сайтів', 'UA · EN · RU', 'Мобільна версія в кожному проєкті', 'Ціни від €100'],
+    text: 'Сайт — це робочий інструмент, а не візитка. Чистий дизайн, швидке завантаження і чітка структура, щоб відвідувач дійшов до заявки, а не загубився.',
+    facts: [
+      { k: '4', v: 'формати сайтів на вибір' },
+      { k: '3', v: 'мови: UA · EN · RU' },
+      { k: '100%', v: 'адаптив під телефон' },
+      { k: '€100', v: 'початкова ціна' },
+    ],
   },
   services: {
     label: 'Послуги',
     title: 'Обери формат',
-    hint: 'Наведіть на рядок',
-    hintTouch: 'Торкніться рядка',
+    sub: 'Ціни вказано «від». Точну суму називаємо після короткого брифу.',
     order: 'Замовити',
     from: 'від',
     custom: 'Договірна',
     list: [
-      { id: 'landing', title: 'Landing Page', text: 'Продаючий односторінковий сайт під одну послугу чи офер.', items: ['Продаюча структура', 'Адаптив', 'Форма заявок', 'Базове SEO'] },
+      { id: 'landing', title: 'Landing Page', text: 'Односторінковий сайт під одну послугу чи пропозицію.', items: ['Продаюча структура', 'Адаптив', 'Форма заявок', 'Швидке завантаження'] },
       { id: 'business', title: 'Business Website', text: 'Багатосторінковий сайт компанії з послугами та довірою.', items: ['Кілька сторінок', 'Сторінка послуг', 'Форма зворотного звʼязку', 'Мобільний UX'] },
       { id: 'store', title: 'Online Store', text: 'Інтернет-магазин з каталогом і зручним оформленням замовлення.', items: ['Каталог', 'Фільтри та сортування', 'Кошик', 'Інтеграції'] },
-      { id: 'redesign', title: 'Website Redesign', text: 'Оновлення існуючого сайту: вигляд, швидкість і структура.', items: ['Новий дизайн', 'Швидкість', 'Перегляд структури', 'UX'] },
+      { id: 'redesign', title: 'Website Redesign', text: 'Оновлення наявного сайту: вигляд, швидкість і структура.', items: ['Новий дизайн', 'Швидкість', 'Перегляд структури', 'UX'] },
     ],
   },
   work: {
@@ -57,7 +64,6 @@ const uk = {
     open: 'Відкрити сайт',
     details: 'Деталі',
     view: 'Дивитись',
-    drag: 'Тягніть',
     close: 'Закрити',
     type: 'Сайт',
     texts: {
@@ -72,8 +78,8 @@ const uk = {
     title: 'Від ідеї до запуску',
     steps: [
       { t: 'Бриф', d: 'Розбираємо задачу, аудиторію та ціль сайту. Узгоджуємо структуру й формат.' },
-      { t: 'Дизайн', d: 'Малюємо візуальну концепцію: типографіка, колір, рух. Ви бачите сайт ще до коду.' },
-      { t: 'Розробка', d: 'Верстка, адаптив, швидкість, форма заявок і базове SEO.' },
+      { t: 'Дизайн', d: 'Малюємо концепцію: типографіка, колір, рух. Ви бачите сайт ще до коду.' },
+      { t: 'Розробка', d: 'Верстка, адаптив, швидкість і форма заявок.' },
       { t: 'Запуск', d: 'Публікуємо, перевіряємо на телефоні й комп’ютері та залишаємось на звʼязку.' },
     ],
   },
@@ -99,7 +105,7 @@ const uk = {
     copied: 'Скопійовано',
     again: 'Надіслати ще одну',
   },
-  footer: { rights: '© 2026 NexoraAds. Усі права захищені.', privacy: 'Політика конфіденційності', top: 'Нагору' },
+  footer: { rights: '© 2026 Nexora Studio. Усі права захищені.', privacy: 'Політика конфіденційності', top: 'Нагору' },
 };
 
 export type Dict = typeof uk;
@@ -107,34 +113,38 @@ export type Dict = typeof uk;
 const en: Dict = {
   htmlLang: 'en',
   nav: { services: 'Services', work: 'Work', process: 'Process', contact: 'Contact', start: 'Start a project', menu: 'Menu', close: 'Close' },
-  loader: { label: 'NexoraAds · web studio', states: ['Preparing fonts', 'Loading projects', 'Assembling the 3D scene', 'Almost there'], enter: 'Entering' },
+  loader: { label: 'Nexora · web studio', states: ['Preparing fonts', 'Loading projects', 'Assembling the 3D scene', 'Almost there'], enter: 'Entering' },
   hero: {
-    kicker: 'NexoraAds web studio',
+    kicker: 'Nexora web studio',
+    status: 'Open for new projects',
     l1: 'Websites',
     l2a: 'that',
     l2em: 'sell',
-    lead: 'Modern design, fast loading and a thoughtful structure. We create websites that help your business look professional online.',
+    lead: 'Modern design, fast loading and a clear structure. We build websites that take visitors all the way to a request.',
     cta: 'Start a project',
     cta2: 'See our work',
-    scroll: 'Scroll',
-    badge: 'NEXORA ADS • WEB STUDIO • DESIGN • CODE • ',
-    status: 'Open for new projects',
+    perks: ['Prices from €100', 'UA · EN · RU', 'Mobile-ready'],
+    trust: 'Live client websites',
   },
   manifesto: {
     label: 'Approach',
-    text: 'We build websites as products, not business cards. Clean design, fast loading and a thoughtful structure, so a visitor reaches the request instead of getting lost halfway.',
-    facts: ['4 website formats', 'UA · EN · RU', 'Mobile version in every project', 'Prices from €100'],
+    text: 'A website is a working tool, not a business card. Clean design, fast loading and a clear structure, so a visitor reaches the request instead of getting lost.',
+    facts: [
+      { k: '4', v: 'website formats to choose from' },
+      { k: '3', v: 'languages: UA · EN · RU' },
+      { k: '100%', v: 'responsive on phones' },
+      { k: '€100', v: 'starting price' },
+    ],
   },
   services: {
     label: 'Services',
     title: 'Choose a format',
-    hint: 'Hover a row',
-    hintTouch: 'Tap a row',
+    sub: 'Prices are “from”. We name the exact sum after a short brief.',
     order: 'Order',
     from: 'from',
     custom: 'Custom quote',
     list: [
-      { id: 'landing', title: 'Landing Page', text: 'A selling one-pager for a single offer or service.', items: ['Selling structure', 'Responsive', 'Lead form', 'Basic SEO'] },
+      { id: 'landing', title: 'Landing Page', text: 'A one-page site for a single offer or service.', items: ['Selling structure', 'Responsive', 'Lead form', 'Fast loading'] },
       { id: 'business', title: 'Business Website', text: 'A multi-page company site with services and trust.', items: ['Several pages', 'Services page', 'Feedback form', 'Mobile UX'] },
       { id: 'store', title: 'Online Store', text: 'A catalog store with a smooth checkout flow.', items: ['Catalog', 'Filters & sorting', 'Cart', 'Integrations'] },
       { id: 'redesign', title: 'Website Redesign', text: 'Refresh an existing site: look, speed and structure.', items: ['New design', 'Speed', 'Structure review', 'UX'] },
@@ -146,7 +156,6 @@ const en: Dict = {
     open: 'Open site',
     details: 'Details',
     view: 'View',
-    drag: 'Drag',
     close: 'Close',
     type: 'Website',
     texts: {
@@ -161,8 +170,8 @@ const en: Dict = {
     title: 'From idea to launch',
     steps: [
       { t: 'Brief', d: 'We break down the goal, the audience and the purpose of the site, and agree on structure and format.' },
-      { t: 'Design', d: 'We draw the visual concept: typography, colour, motion. You see the site before any code.' },
-      { t: 'Build', d: 'Layout, responsiveness, speed, the request form and basic SEO.' },
+      { t: 'Design', d: 'We draw the concept: typography, colour, motion. You see the site before any code.' },
+      { t: 'Build', d: 'Layout, responsiveness, speed and the request form.' },
       { t: 'Launch', d: 'We publish, check on phone and desktop, and stay in touch.' },
     ],
   },
@@ -188,40 +197,44 @@ const en: Dict = {
     copied: 'Copied',
     again: 'Send another',
   },
-  footer: { rights: '© 2026 NexoraAds. All rights reserved.', privacy: 'Privacy policy', top: 'Back to top' },
+  footer: { rights: '© 2026 Nexora Studio. All rights reserved.', privacy: 'Privacy policy', top: 'Back to top' },
 };
 
 const ru: Dict = {
   htmlLang: 'ru',
   nav: { services: 'Услуги', work: 'Работы', process: 'Процесс', contact: 'Контакт', start: 'Начать проект', menu: 'Меню', close: 'Закрыть' },
-  loader: { label: 'NexoraAds · веб-студия', states: ['Готовим шрифты', 'Загружаем работы', 'Собираем 3D-сцену', 'Почти готово'], enter: 'Входим' },
+  loader: { label: 'Nexora · веб-студия', states: ['Готовим шрифты', 'Загружаем работы', 'Собираем 3D-сцену', 'Почти готово'], enter: 'Входим' },
   hero: {
-    kicker: 'Веб-студия NexoraAds',
+    kicker: 'Веб-студия Nexora',
+    status: 'Принимаем новые проекты',
     l1: 'Сайты,',
     l2a: 'которые',
     l2em: 'продают',
-    lead: 'Современный дизайн, быстрая загрузка и продуманная структура. Создаём сайты, которые помогают бизнесу выглядеть профессионально в интернете.',
+    lead: 'Современный дизайн, быстрая загрузка и понятная структура. Делаем сайты, с которых клиенты доходят до заявки.',
     cta: 'Начать проект',
     cta2: 'Смотреть работы',
-    scroll: 'Листайте',
-    badge: 'NEXORA ADS • WEB STUDIO • DESIGN • CODE • ',
-    status: 'Принимаем новые проекты',
+    perks: ['Цены от €100', 'UA · EN · RU', 'Мобильная версия'],
+    trust: 'Живые сайты клиентов',
   },
   manifesto: {
     label: 'Подход',
-    text: 'Мы строим сайты как продукт, а не как визитку. Чистый дизайн, быстрая загрузка и продуманная структура: чтобы посетитель дошёл до заявки, а не потерялся на полпути.',
-    facts: ['4 формата сайтов', 'UA · EN · RU', 'Мобильная версия в каждом проекте', 'Цены от €100'],
+    text: 'Сайт — это рабочий инструмент, а не визитка. Чистый дизайн, быстрая загрузка и чёткая структура, чтобы посетитель дошёл до заявки, а не потерялся.',
+    facts: [
+      { k: '4', v: 'формата сайтов на выбор' },
+      { k: '3', v: 'языка: UA · EN · RU' },
+      { k: '100%', v: 'адаптив под телефон' },
+      { k: '€100', v: 'начальная цена' },
+    ],
   },
   services: {
     label: 'Услуги',
     title: 'Выбери формат',
-    hint: 'Наведите на строку',
-    hintTouch: 'Коснитесь строки',
+    sub: 'Цены указаны «от». Точную сумму называем после короткого брифа.',
     order: 'Заказать',
     from: 'от',
     custom: 'Договорная',
     list: [
-      { id: 'landing', title: 'Landing Page', text: 'Продающий одностраничный сайт под одну услугу или оффер.', items: ['Продающая структура', 'Адаптив', 'Форма заявок', 'Базовое SEO'] },
+      { id: 'landing', title: 'Landing Page', text: 'Одностраничный сайт под одну услугу или предложение.', items: ['Продающая структура', 'Адаптив', 'Форма заявок', 'Быстрая загрузка'] },
       { id: 'business', title: 'Business Website', text: 'Многостраничный сайт компании с услугами и доверием.', items: ['Несколько страниц', 'Страница услуг', 'Форма обратной связи', 'Мобильный UX'] },
       { id: 'store', title: 'Online Store', text: 'Интернет-магазин с каталогом и удобным оформлением заказа.', items: ['Каталог', 'Фильтры и сортировка', 'Корзина', 'Интеграции'] },
       { id: 'redesign', title: 'Website Redesign', text: 'Обновление существующего сайта: вид, скорость и структура.', items: ['Новый дизайн', 'Скорость', 'Пересмотр структуры', 'UX'] },
@@ -233,7 +246,6 @@ const ru: Dict = {
     open: 'Открыть сайт',
     details: 'Детали',
     view: 'Смотреть',
-    drag: 'Тяните',
     close: 'Закрыть',
     type: 'Сайт',
     texts: {
@@ -248,8 +260,8 @@ const ru: Dict = {
     title: 'От идеи до запуска',
     steps: [
       { t: 'Бриф', d: 'Разбираем задачу, аудиторию и цель сайта. Согласуем структуру и формат.' },
-      { t: 'Дизайн', d: 'Рисуем визуальную концепцию: типографика, цвет, движение. Вы видите сайт ещё до кода.' },
-      { t: 'Разработка', d: 'Вёрстка, адаптив, скорость, форма заявок и базовое SEO.' },
+      { t: 'Дизайн', d: 'Рисуем концепцию: типографика, цвет, движение. Вы видите сайт ещё до кода.' },
+      { t: 'Разработка', d: 'Вёрстка, адаптив, скорость и форма заявок.' },
       { t: 'Запуск', d: 'Публикуем, проверяем на телефоне и компьютере и остаёмся на связи.' },
     ],
   },
@@ -275,7 +287,7 @@ const ru: Dict = {
     copied: 'Скопировано',
     again: 'Отправить ещё одну',
   },
-  footer: { rights: '© 2026 NexoraAds. Все права защищены.', privacy: 'Политика конфиденциальности', top: 'Наверх' },
+  footer: { rights: '© 2026 Nexora Studio. Все права защищены.', privacy: 'Политика конфиденциальности', top: 'Наверх' },
 };
 
 export const DICT: Record<Lang, Dict> = { uk, en, ru };

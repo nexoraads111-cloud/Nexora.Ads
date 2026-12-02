@@ -12,6 +12,7 @@ import Loader from './Loader';
 import Cursor from './Cursor';
 import Nav from './Nav';
 import Hero from './Hero';
+import Fab from './Fab';
 import Manifesto from './Manifesto';
 import Services from './Services';
 import Work from './Work';
@@ -21,9 +22,6 @@ import CaseOverlay, { type CaseState } from './CaseOverlay';
 
 // Трёхмерная сцена грузится отдельным чанком и только в браузере
 const Scene3D = dynamic(() => import('./Scene3D'), { ssr: false });
-
-const SECTIONS = 6;
-const pad = (n: number) => String(n + 1).padStart(2, '0');
 
 function detectLang(): Lang | null {
   try {
@@ -50,12 +48,6 @@ export default function Experience({ data }: { data: SiteData }) {
   const lenisRef = useRef<Lenis | null>(null);
   const locks = useRef({ loader: true, ui: 0 });
   const topbar = useRef<HTMLElement>(null);
-  const hudRoot = useRef<HTMLDivElement>(null);
-  const hudNum = useRef<HTMLElement>(null);
-  const hudName = useRef<HTMLSpanElement>(null);
-  const hudBar = useRef<HTMLElement>(null);
-  const names = useRef<string[]>([]);
-  names.current = ['Nexora Ads', t.manifesto.label, t.nav.services, t.nav.work, t.nav.process, t.nav.contact];
   const reducedRef = useRef(false);
   reducedRef.current = reduced;
 
@@ -146,10 +138,10 @@ export default function Experience({ data }: { data: SiteData }) {
     let lenis: Lenis | null = null;
     if (!reduced) {
       lenis = new Lenis({
-        duration: 1.25,
+        duration: 1.05,
         easing: (x: number) => Math.min(1, 1.001 - Math.pow(2, -10 * x)),
         smoothWheel: true,
-        wheelMultiplier: 0.9,
+        wheelMultiplier: 1,
       });
       lenis.on('scroll', () => ScrollTrigger.update());
       lenisRef.current = lenis;
@@ -165,7 +157,6 @@ export default function Experience({ data }: { data: SiteData }) {
       sceneState.scroll = p;
       lastY = y;
       if (topbar.current) topbar.current.style.transform = `scaleX(${p})`;
-      if (hudBar.current) hudBar.current.style.transform = `scaleX(${sceneState.local})`;
     };
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
@@ -176,13 +167,10 @@ export default function Experience({ data }: { data: SiteData }) {
     };
   }, [reduced, syncLock]);
 
-  // ── Отслеживание разделов: какая «сцена» сейчас на экране (меню, HUD, 3D)
+  // ── Отслеживание разделов: какая «сцена» сейчас на экране (меню, 3D)
   useEffect(() => {
     const paint = (i: number) => {
       sceneState.section = i;
-      hudRoot.current?.classList.toggle('off', i === 0);
-      if (hudNum.current) hudNum.current.textContent = pad(i);
-      if (hudName.current) hudName.current.textContent = names.current[i] ?? '';
       document.querySelectorAll<HTMLElement>('[data-nav]').forEach((a) => a.classList.toggle('on', Number(a.dataset.nav) === i));
     };
     const triggers = Array.from(document.querySelectorAll<HTMLElement>('[data-scene]')).map((el) => {
@@ -258,15 +246,7 @@ export default function Experience({ data }: { data: SiteData }) {
         <Contact />
       </main>
 
-      <div className="hud mono off" aria-hidden="true" ref={hudRoot}>
-        <b ref={hudNum}>01</b>
-        <span>/ {pad(SECTIONS - 1)}</span>
-        <span className="bar">
-          <i ref={hudBar} />
-        </span>
-        <span ref={hudName} />
-      </div>
-
+      <Fab />
       <CaseOverlay state={caseState} onClose={closeCase} />
       <Cursor />
       {!loaderDone && <Loader t={t} sceneReady={sceneReady} reduced={reduced} onReveal={onReveal} onDone={onLoaderDone} />}

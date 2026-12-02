@@ -2,7 +2,7 @@
   "name": "nexora-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "Nexora Ads — premium interactive studio website (Next.js, Three.js, GSAP, Lenis)",
+  "description": "Nexora Studio — interactive 3D studio website (Next.js, Three.js, GSAP, Lenis)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -17,6 +17,7 @@ on:
       - 'Public/**'
       - '404/**'
       - 'privacy/**'
+      - 'studio/**'
       - 'robots.txt'
       - 'sitemap.xml'
       - 'google*.html'

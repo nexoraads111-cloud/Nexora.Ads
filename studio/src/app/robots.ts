@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nexoraads.online';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sajtor.com';
 const LAUNCHED = process.env.NEXT_PUBLIC_LAUNCHED === '1';
 
 export default function robots(): MetadataRoute.Robots {
