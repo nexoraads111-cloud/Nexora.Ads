@@ -59,6 +59,13 @@ export default function RootLayout({ children }) {
         <link href="/Public/Image/apple-touch-icon-180x180.png" rel="apple-touch-icon" sizes="180x180" />
         <meta name="google-site-verification" content="google56c6b547d4fd3ea7" />
         <meta name="theme-color" content="#07060c" />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLRX5997"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
+          }}
+        />
         <link href="https://fonts.googleapis.com" rel="preconnect" />
         <link crossOrigin="" href="https://fonts.gstatic.com" rel="preconnect" />
         <link rel="dns-prefetch" href="https://script.google.com" />
