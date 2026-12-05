@@ -2474,3 +2474,9 @@ body.nx-studio.nx-light .sj-top {
     transform: none;
   }
 }
+
+/* пункты меню не переносятся на вторую строку */
+.loved-nav a,
+.st-nav a {
+  white-space: nowrap;
+}

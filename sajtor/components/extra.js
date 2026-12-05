@@ -17,9 +17,9 @@ export const extra = {
       ['fa-solid fa-palette', 'UI/UX'],
     ],
     stats: {
-      projects: 'проєктів у портфоліо',
-      formats: 'формати сайтів',
-      langs: 'мови сайту',
+      projects: ['проєкт', 'проєкти', 'проєктів', 'у портфоліо'],
+      formats: ['формат', 'формати', 'форматів', 'сайтів'],
+      langs: ['мова', 'мови', 'мов', 'сайту'],
       from: 'стартова ціна',
     },
     inclKicker: 'Що входить',
@@ -64,9 +64,9 @@ export const extra = {
       ['fa-solid fa-palette', 'UI/UX'],
     ],
     stats: {
-      projects: 'projects in the portfolio',
-      formats: 'website formats',
-      langs: 'site languages',
+      projects: ['project', 'projects', 'projects', 'in the portfolio'],
+      formats: ['website format', 'website formats', 'website formats', ''],
+      langs: ['site language', 'site languages', 'site languages', ''],
       from: 'starting price',
     },
     inclKicker: 'What’s included',
@@ -111,9 +111,9 @@ export const extra = {
       ['fa-solid fa-palette', 'UI/UX'],
     ],
     stats: {
-      projects: 'проектов в портфолио',
-      formats: 'формата сайтов',
-      langs: 'языка сайта',
+      projects: ['проект', 'проекта', 'проектов', 'в портфолио'],
+      formats: ['формат', 'формата', 'форматов', 'сайтов'],
+      langs: ['язык', 'языка', 'языков', 'сайта'],
       from: 'стартовая цена',
     },
     inclKicker: 'Что входит',
@@ -244,8 +244,23 @@ function Count({ to, prefix = '' }) {
   return <b ref={ref}>{`${prefix}${value}`}</b>;
 }
 
+/** Склонение по числу: [одна, несколько, много, хвост]; для английского — единственное и множественное. */
+function plural(n, forms, lang) {
+  const [one, few, many, tail] = forms;
+  let word = many;
+  if (lang === 'en') {
+    word = n === 1 ? one : few;
+  } else {
+    const m10 = n % 10;
+    const m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) word = one;
+    else if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) word = few;
+  }
+  return tail ? `${word} ${tail}` : word;
+}
+
 /** Цифры считаются из данных сайта: число работ, форматов, языков и минимальная цена. */
-export function StatsRow({ t, ex }) {
+export function StatsRow({ t, ex, lang }) {
   const prices = (t.services || [])
     .map((s) => {
       const m = String(s.price || '').match(/(\d+(?:[.,]\d+)?)/);
@@ -253,11 +268,13 @@ export function StatsRow({ t, ex }) {
     })
     .filter((n) => n > 0);
   const stats = [
-    { n: (t.projects || []).length, label: ex.stats.projects },
-    { n: (t.services || []).length, label: ex.stats.formats },
-    { n: 3, label: ex.stats.langs },
+    { n: (t.projects || []).length, forms: ex.stats.projects },
+    { n: (t.services || []).length, forms: ex.stats.formats },
+    { n: 3, forms: ex.stats.langs },
     prices.length ? { n: Math.min(...prices), prefix: '€', label: ex.stats.from } : null,
-  ].filter((s) => s && s.n > 0);
+  ]
+    .filter((s) => s && s.n > 0)
+    .map((s) => ({ ...s, label: s.label || plural(s.n, s.forms, lang) }));
   return (
     <section className="st-section sj-stats-wrap" aria-label="Sajtor">
       <div className="sj-stats">

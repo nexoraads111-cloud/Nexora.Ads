@@ -462,7 +462,7 @@ export default function PremiumSite() {
           </div>
         </section>
 
-        <StatsRow t={t} ex={ex} />
+        <StatsRow t={t} ex={ex} lang={lang} />
         <TechStrip ex={ex} />
 
         <section className="st-section" id="services">
