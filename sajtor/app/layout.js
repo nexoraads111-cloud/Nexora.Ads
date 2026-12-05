@@ -6,11 +6,11 @@ const GA_MEASUREMENT_ID = 'G-LGPZQYFVFR';
 export const metadata = {
   metadataBase: new URL('https://sajtor.com'),
   title: {
-    default: 'Sajtor — веб-студія | сайти для бізнесу | UA EN RU',
+    default: 'Sajtor — Professional Website Design & Development',
     template: '%s | Sajtor',
   },
   description:
-    'Sajtor — веб-студія. Створюємо лендинги, бізнес-сайти та інтернет-магазини. Сучасний дизайн, швидке завантаження, продумана структура.',
+    'Sajtor creates modern, responsive websites for businesses across Europe. Professional web design, affordable pricing and custom solutions.',
   keywords: [
     'веб-студія',
     'створення сайтів',
@@ -31,8 +31,9 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: 'Sajtor — сайти, які виділяють бізнес',
-    description: 'Веб-студія: лендинги, бізнес-сайти, магазини. UA · EN · RU.',
+    title: 'Sajtor — Professional Website Design & Development',
+    description:
+      'Sajtor creates modern, responsive websites for businesses across Europe. Professional web design, affordable pricing and custom solutions.',
     url: 'https://sajtor.com/',
     siteName: 'Sajtor',
     locale: 'uk_UA',
@@ -41,8 +42,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sajtor — веб-студія',
-    description: 'Лендинги, бізнес-сайти та магазини під ключ.',
+    title: 'Sajtor — Professional Website Design & Development',
+    description:
+      'Sajtor creates modern, responsive websites for businesses across Europe. Professional web design, affordable pricing and custom solutions.',
     images: ['https://sajtor.com/Public/Image/og-sajtor.png'],
   },
   verification: { other: { 'google-site-verification': 'google56c6b547d4fd3ea7' } },

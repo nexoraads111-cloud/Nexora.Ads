@@ -77,8 +77,9 @@ export function homeGraph() {
         '@type': 'WebPage',
         '@id': `${SITE}/#webpage`,
         url: `${SITE}/`,
-        name: 'Sajtor — веб-студія | сайти для бізнесу',
-        description: dict.uk.heroSub,
+        name: 'Sajtor — Professional Website Design & Development',
+        description:
+          'Sajtor creates modern, responsive websites for businesses across Europe. Professional web design, affordable pricing and custom solutions.',
         inLanguage: 'uk',
         isPartOf: { '@id': WEBSITE_ID },
         about: { '@id': ORG_ID },
