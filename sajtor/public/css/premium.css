@@ -2480,3 +2480,29 @@ body.nx-studio.nx-light .sj-top {
 .st-nav a {
   white-space: nowrap;
 }
+
+/* светлая тема: читаемые ссылки подвала, подписи и иконки */
+body.nx-studio.nx-light .kicker,
+body.nx-studio.nx-light .sj-footer h4,
+body.nx-studio.nx-light .sj-check-ico,
+body.nx-studio.nx-light .sj-tech-item i,
+body.nx-studio.nx-light .sj-faq-q i {
+  color: #7c3aed;
+}
+body.nx-studio.nx-light .sj-footer nav a,
+body.nx-studio.nx-light .sj-footer .foot-contacts a,
+body.nx-studio.nx-light .sj-footer .foot-brand p,
+body.nx-studio.nx-light .sj-footer .copy,
+body.nx-studio.nx-light .sj-top,
+body.nx-studio.nx-light .sj-foot-langs,
+body.nx-studio.nx-light .sj-tech-item {
+  color: #5b5270;
+}
+body.nx-studio.nx-light .sj-footer nav a:hover,
+body.nx-studio.nx-light .sj-footer .foot-contacts a:hover,
+body.nx-studio.nx-light .sj-top:hover {
+  color: #171225;
+}
+body.nx-studio.nx-light .sj-check-ico {
+  background: rgba(124, 58, 237, 0.12);
+}
