@@ -195,7 +195,7 @@ export default function Contact() {
           </button>
         </div>
         <span className="wordmark" aria-hidden="true">
-          NEXORA
+          SAJTOR
         </span>
       </footer>
     </section>

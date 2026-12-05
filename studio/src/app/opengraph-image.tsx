@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Nexora Studio — web studio';
+export const alt = 'Sajtor — web studio';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -21,7 +21,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 34, fontWeight: 700 }}>
           <div style={{ width: 22, height: 22, borderRadius: 11, background: 'linear-gradient(135deg,#b68cff,#ff5fd0)' }} />
-          NEXORA STUDIO
+          SAJTOR
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', fontSize: 148, fontWeight: 700, lineHeight: 0.92, letterSpacing: -6 }}>
           <span>Websites</span>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { gsap } from '@/lib/gsap';
-import { BRAND, type Dict } from '@/lib/content';
+import type { Dict } from '@/lib/content';
 
 type Props = {
   t: Dict;
@@ -33,7 +33,7 @@ export default function Loader({ t, sceneReady, reduced, onReveal, onDone }: Pro
     html.style.overflow = 'hidden';
 
     const calm = reduced || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const MIN = calm ? 500 : 1800;
+    const MIN = calm ? 600 : 2600;
     const MAX = 9000;
     const t0 = performance.now();
     f.dom = document.readyState !== 'loading';
@@ -103,7 +103,7 @@ export default function Loader({ t, sceneReady, reduced, onReveal, onDone }: Pro
       <div className="ld-curtain bot" />
       <div className="ld-ui">
         <div className="ld-top">
-          <span className="ld-mark">{BRAND.name.toUpperCase()}</span>
+          <span className="ld-mark">SAJTOR</span>
           <span className="mono">{t.loader.label}</span>
         </div>
         <div className="ld-mid">

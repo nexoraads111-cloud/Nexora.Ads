@@ -1,8 +1,8 @@
 {
-  "name": "nexora-studio",
+  "name": "sajtor-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "Nexora Studio — interactive 3D studio website (Next.js, Three.js, GSAP, Lenis)",
+  "description": "Sajtor — premium interactive studio website (Next.js, Three.js, GSAP, Lenis)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
