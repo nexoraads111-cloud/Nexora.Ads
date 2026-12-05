@@ -1,0 +1,124 @@
+import Script from 'next/script';
+
+const GA_MEASUREMENT_ID = 'G-LGPZQYFVFR';
+
+export const metadata = {
+  metadataBase: new URL('https://sajtor.com'),
+  title: {
+    default: 'Sajtor — веб-студія | сайти для бізнесу | UA EN RU',
+    template: '%s | Sajtor',
+  },
+  description:
+    'Sajtor — веб-студія. Створюємо лендинги, бізнес-сайти та інтернет-магазини. Сучасний дизайн, швидке завантаження, продумана структура.',
+  keywords: [
+    'веб-студія',
+    'створення сайтів',
+    'landing page',
+    'сайт для бізнесу',
+    'Sajtor',
+    'website development',
+  ],
+  authors: [{ name: 'Sajtor', url: 'https://sajtor.com' }],
+  robots: { index: true, follow: true },
+  alternates: {
+    canonical: 'https://sajtor.com/',
+    languages: {
+      uk: 'https://sajtor.com/',
+      en: 'https://sajtor.com/',
+      ru: 'https://sajtor.com/',
+      'x-default': 'https://sajtor.com/',
+    },
+  },
+  openGraph: {
+    title: 'Sajtor — сайти, які виділяють бізнес',
+    description: 'Веб-студія: лендинги, бізнес-сайти, магазини. UA · EN · RU.',
+    url: 'https://sajtor.com/',
+    siteName: 'Sajtor',
+    locale: 'uk_UA',
+    type: 'website',
+    images: [{ url: 'https://sajtor.com/Public/Image/og-sajtor.png', width: 1200, height: 630, alt: 'Sajtor' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Sajtor — веб-студія',
+    description: 'Лендинги, бізнес-сайти та магазини під ключ.',
+    images: ['https://sajtor.com/Public/Image/og-sajtor.png'],
+  },
+  verification: { other: { 'google-site-verification': 'google56c6b547d4fd3ea7' } },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://sajtor.com/#organization',
+      name: 'Sajtor',
+      url: 'https://sajtor.com/',
+      logo: 'https://sajtor.com/Public/Image/apple-touch-icon-57x57.png',
+      email: 'nexora.ads111@gmail.com',
+      telephone: ['+380995228560', '+380950761194'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://sajtor.com/#website',
+      url: 'https://sajtor.com/',
+      name: 'Sajtor',
+      publisher: { '@id': 'https://sajtor.com/#organization' },
+      inLanguage: ['uk', 'en', 'ru'],
+    },
+  ],
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="uk">
+      <head>
+        <link href="/Public/Image/apple-touch-icon-57x57.png" rel="icon" type="image/png" />
+        <link href="/Public/Image/apple-touch-icon-57x57.png" rel="apple-touch-icon" sizes="57x57" />
+        <link href="/Public/Image/apple-touch-icon-180x180.png" rel="apple-touch-icon" sizes="180x180" />
+        <link rel="canonical" href="https://sajtor.com/" />
+        <link rel="alternate" hrefLang="uk" href="https://sajtor.com/" />
+        <link rel="alternate" hrefLang="en" href="https://sajtor.com/" />
+        <link rel="alternate" hrefLang="ru" href="https://sajtor.com/" />
+        <meta name="google-site-verification" content="google56c6b547d4fd3ea7" />
+        <meta name="theme-color" content="#07060c" />
+        <link href="https://fonts.googleapis.com" rel="preconnect" />
+        <link crossOrigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+        <link rel="dns-prefetch" href="https://script.google.com" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+          rel="stylesheet"
+        />
+        <link
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          rel="stylesheet"
+          media="print"
+          id="nx-fa-css"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.getElementById('nx-fa-css').media='all';",
+          }}
+        />
+        <link href="/css/premium.css" rel="stylesheet" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </head>
+      <body className="nx-premium nx-studio">
+        {children}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga-gtag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
+      </body>
+    </html>
+  );
+}

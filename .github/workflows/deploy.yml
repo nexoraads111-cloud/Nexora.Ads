@@ -18,6 +18,7 @@ on:
       - '404/**'
       - 'privacy/**'
       - 'studio/**'
+      - 'sajtor/**'
       - 'robots.txt'
       - 'sitemap.xml'
       - 'google*.html'
