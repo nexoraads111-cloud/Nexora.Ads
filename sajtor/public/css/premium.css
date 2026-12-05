@@ -3078,3 +3078,60 @@ body.nx-studio.nx-light .sj-cta h2 {
 body.nx-studio.nx-light .st-logo b {
   color: #171225;
 }
+
+/* Шапка на планшете: меню сворачивается раньше, кнопка заказа не обрезается */
+@media (max-width: 960px) {
+  .st-nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 12px;
+    right: 12px;
+    flex-direction: column;
+    background: rgba(18, 14, 32, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 14px;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+  }
+  .st-nav.open {
+    display: flex;
+  }
+  .st-burger {
+    display: flex;
+  }
+  .loved-actions .btn-get-started {
+    padding: 10px 16px !important;
+    font-size: 0.86rem;
+  }
+  body.nx-studio.nx-light .st-nav {
+    background: rgba(255, 255, 255, 0.98);
+    border-color: rgba(124, 58, 237, 0.22);
+    box-shadow: 0 18px 40px rgba(40, 20, 80, 0.16);
+  }
+}
+
+/* FAQ одним столбцом: аккордеон читается лучше, чем две колонки разной высоты */
+.faq-grid {
+  grid-template-columns: 1fr;
+  max-width: 860px;
+}
+
+/* Светлая тема: стрелки отзывов, номера шагов, кнопка «Залишити відгук» */
+body.nx-studio.nx-light .pf-arrows button:not(.btn-ghost) {
+  color: #4c1d95;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+body.nx-studio.nx-light .pf-arrows button:not(.btn-ghost):hover {
+  background: rgba(124, 58, 237, 0.14);
+}
+body.nx-studio.nx-light .btn-ghost {
+  color: #4b4360;
+}
+body.nx-studio.nx-light .sj-step-num {
+  background: linear-gradient(135deg, #a21caf, #6d28d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+}

@@ -145,7 +145,7 @@ export const dict = {
     faqItems: [
       ['Скільки коштує сайт?', 'Лендинг від €150, бізнес-сайт від €300, магазин від €600, редизайн від €100.'],
       ['Які мови підтримуєте?', 'Сайти та комунікація — українською, англійською та російською.'],
-      ['Як замовити?', 'Натисніть «Почати» або заповніть форму нижче — заявка йде в нашу систему.'],
+      ['Як замовити?', 'Натисніть «Замовити сайт» або заповніть форму — заявка одразу потрапляє до нас.'],
     ],
     orderSite: 'Замовити сайт',
     viewServices: 'Переглянути послуги',
@@ -310,7 +310,7 @@ export const dict = {
     faqItems: [
       ['How much does a site cost?', 'Landing from €150, business site from €300, store from €600, redesign from €100.'],
       ['Which languages do you support?', 'Sites and communication in Ukrainian, English, and Russian.'],
-      ['How do I order?', 'Click Get Started or fill the form below — we get your request instantly.'],
+      ['How do I order?', 'Click “Order a website” or fill in the form — we get your request instantly.'],
     ],
     orderSite: 'Order a website',
     viewServices: 'View services',
@@ -475,7 +475,7 @@ export const dict = {
     faqItems: [
       ['Сколько стоит сайт?', 'Лендинг от €150, бизнес-сайт от €300, магазин от €600, редизайн от €100.'],
       ['Какие языки поддерживаете?', 'Сайты и коммуникация — на украинском, английском и русском.'],
-      ['Как заказать?', 'Нажмите «Начать» или заполните форму ниже.'],
+      ['Как заказать?', 'Нажмите «Заказать сайт» или заполните форму — заявка сразу приходит к нам.'],
     ],
     orderSite: 'Заказать сайт',
     viewServices: 'Смотреть услуги',
