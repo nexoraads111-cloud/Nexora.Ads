@@ -2506,3 +2506,575 @@ body.nx-studio.nx-light .sj-top:hover {
 body.nx-studio.nx-light .sj-check-ico {
   background: rgba(124, 58, 237, 0.12);
 }
+
+/* ======================================================================
+   Sajtor: продающая версия — первый экран с быстрой заявкой, окно заказа, работы, мобильная панель
+   ====================================================================== */
+.studio {
+  color-scheme: dark;
+  --field-bg: rgba(255, 255, 255, 0.05);
+  --field-line: rgba(255, 255, 255, 0.16);
+  --soft: rgba(255, 255, 255, 0.04);
+  --edge: rgba(255, 255, 255, 0.1);
+}
+body.nx-studio.nx-light .studio {
+  color-scheme: light;
+  --field-bg: #ffffff;
+  --field-line: rgba(124, 58, 237, 0.3);
+  --soft: rgba(124, 58, 237, 0.06);
+  --edge: rgba(124, 58, 237, 0.18);
+}
+
+.sx-hero {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 44px 20px 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 44px;
+  align-items: center;
+}
+.sx-badge {
+  display: inline-block;
+  padding: 7px 14px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--lavender);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.sx-hero h1 {
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sx-sub {
+  margin: 0 0 24px;
+  max-width: 54ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.sx-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.sx-hero-cta .btn-primary {
+  padding: 15px 28px;
+  font-size: 1rem;
+}
+.sx-hero-cta .btn-outline {
+  padding: 14px 24px;
+  justify-content: center;
+}
+.sx-checks {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 20px;
+}
+.sx-checks li {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+.sx-checks i {
+  margin-top: 5px;
+  color: #34d399;
+  font-size: 0.78rem;
+}
+.sx-callline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.sx-callline a {
+  color: var(--ink);
+  font-weight: 800;
+  border-bottom: 1px solid var(--line);
+}
+
+.sx-quote {
+  padding: 26px 24px;
+  border-radius: 24px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.sx-quote h2 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: 1.4rem;
+}
+.sx-quote > p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sx-form {
+  display: grid;
+  gap: 12px;
+}
+.sx-form label {
+  display: grid;
+  gap: 6px;
+}
+.sx-form label span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.sx-form input,
+.sx-form select,
+.sx-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--field-line);
+  background: var(--field-bg);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.sx-form textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+.sx-form input:focus,
+.sx-form select:focus,
+.sx-form textarea:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.25);
+}
+.sx-submit {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+}
+.sx-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.sx-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.sx-err {
+  margin: 0;
+  color: #ef4444;
+  font-size: 0.88rem;
+}
+.sx-ok {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 22px 8px;
+  text-align: center;
+}
+.sx-ok b {
+  font-family: var(--display);
+  font-size: 1.15rem;
+}
+.sx-ok > span:not(.sx-ok-ico) {
+  color: var(--muted);
+}
+.sx-ok-ico {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(52, 211, 153, 0.18);
+  color: #10b981;
+  font-size: 1.3rem;
+}
+
+.sx-help {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--edge);
+  background: var(--soft);
+}
+.sx-help b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+.sx-help span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.sx-help .btn-outline {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.sx-incl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.sx-incl li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--edge);
+  background: var(--soft);
+}
+.sx-incl-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(168, 85, 247, 0.16);
+  color: var(--lavender);
+}
+.sx-incl b {
+  display: block;
+}
+.sx-incl li > div > span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sx-works {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+.sx-work {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+a.sx-work:hover {
+  transform: translateY(-3px);
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: 0 16px 40px rgba(88, 28, 135, 0.2);
+}
+.sx-work-img {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #120f1c;
+}
+.sx-work-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s var(--ease);
+}
+a.sx-work:hover .sx-work-img img {
+  transform: scale(1.04);
+}
+.sx-work-meta {
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 4px;
+}
+.sx-work-meta h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+.sx-work-meta p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.sx-work-meta span {
+  margin-top: 4px;
+  color: var(--lavender);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.sx-modal-card {
+  width: min(460px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+}
+.sx-modal-card h3 {
+  margin: 0 30px 6px 0;
+  font-family: var(--display);
+  font-size: 1.3rem;
+}
+.sx-modal-card > p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+.sx-modal-call {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.sx-modal-call:hover {
+  color: var(--ink);
+}
+
+.sx-mobbar {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .sx-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 28px;
+  }
+  .sx-incl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .sx-mobbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(10, 8, 20, 0.92);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--edge);
+  }
+  .sx-mobbar .btn-primary {
+    flex: 1;
+    padding: 14px;
+  }
+  .sx-call {
+    width: 52px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--soft);
+  }
+  .nxc {
+    bottom: 84px;
+  }
+  .toast {
+    bottom: 92px;
+  }
+  .st-footer {
+    padding-bottom: 96px;
+  }
+  .sx-help {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+  .sx-help .btn-outline {
+    justify-content: center;
+  }
+}
+@media (max-width: 560px) {
+  .sx-hero {
+    padding: 22px 16px 0;
+  }
+  .sx-checks {
+    grid-template-columns: 1fr;
+  }
+  .sx-hero-cta .btn-primary,
+  .sx-hero-cta .btn-outline {
+    width: 100%;
+  }
+  .sx-incl {
+    grid-template-columns: 1fr;
+  }
+  .sx-works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .sx-work-meta {
+    padding: 10px 12px 12px;
+  }
+  .sx-work-meta p {
+    display: none;
+  }
+  .sx-quote {
+    padding: 20px 16px;
+  }
+}
+
+/* ======================================================================
+   Светлая тема: полный набор цветов (раньше часть текста оставалась светло-лавандовой на светлом фоне)
+   ====================================================================== */
+body.nx-studio.nx-light {
+  --lavender: #6d28d9;
+  --card: rgba(255, 255, 255, 0.9);
+}
+body.nx-studio.nx-light .studio-glow {
+  opacity: 0.28;
+}
+body.nx-studio.nx-light .st-nav a:hover,
+body.nx-studio.nx-light .loved-nav a:hover {
+  color: #171225;
+}
+body.nx-studio.nx-light .lang-switch {
+  border-color: rgba(124, 58, 237, 0.2);
+}
+body.nx-studio.nx-light .lang-switch button {
+  color: #4b4360;
+}
+body.nx-studio.nx-light .lang-switch button.on {
+  background: rgba(124, 58, 237, 0.16);
+  color: #4c1d95;
+}
+body.nx-studio.nx-light .st-burger {
+  border-color: rgba(124, 58, 237, 0.25);
+}
+body.nx-studio.nx-light .st-burger span {
+  background: #171225;
+}
+body.nx-studio.nx-light .grad-line {
+  background: linear-gradient(100deg, #7c3aed 0%, #c026d3 52%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.nx-studio.nx-light .btn-outline {
+  color: #3b2a63;
+  border-color: rgba(124, 58, 237, 0.4);
+  background: rgba(255, 255, 255, 0.75);
+}
+body.nx-studio.nx-light .btn-outline:hover {
+  background: rgba(124, 58, 237, 0.1);
+}
+body.nx-studio.nx-light .btn-ghost:hover {
+  color: #171225;
+}
+body.nx-studio.nx-light .btn-primary {
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.32);
+}
+body.nx-studio.nx-light .sx-checks i {
+  color: #059669;
+}
+body.nx-studio.nx-light .sx-callline a {
+  border-bottom-color: rgba(124, 58, 237, 0.4);
+}
+body.nx-studio.nx-light .sx-quote {
+  box-shadow: 0 20px 50px rgba(88, 28, 135, 0.14);
+}
+body.nx-studio.nx-light .sx-incl-ico {
+  background: rgba(124, 58, 237, 0.12);
+}
+body.nx-studio.nx-light .sx-work-img {
+  background: #e9e3f6;
+}
+body.nx-studio.nx-light .sx-work,
+body.nx-studio.nx-light .sx-incl li {
+  background: rgba(255, 255, 255, 0.86);
+}
+body.nx-studio.nx-light .sx-mobbar {
+  background: rgba(255, 255, 255, 0.94);
+}
+body.nx-studio.nx-light .svc-card {
+  box-shadow: 0 8px 26px rgba(88, 28, 135, 0.07);
+}
+body.nx-studio.nx-light .svc-card:hover {
+  border-color: rgba(124, 58, 237, 0.5);
+  box-shadow: 0 16px 40px rgba(88, 28, 135, 0.16);
+}
+body.nx-studio.nx-light .svc-card.accent {
+  border-color: rgba(124, 58, 237, 0.4);
+  background: linear-gradient(160deg, rgba(168, 85, 247, 0.14), rgba(255, 255, 255, 0.92));
+}
+body.nx-studio.nx-light .svc-card .price {
+  color: #6d28d9;
+}
+body.nx-studio.nx-light .svc-card li {
+  color: #3b3354;
+}
+body.nx-studio.nx-light .svc-card li i {
+  color: #7c3aed;
+}
+body.nx-studio.nx-light .svc-top i,
+body.nx-studio.nx-light .why-ico,
+body.nx-studio.nx-light .contact-chip i {
+  background: rgba(124, 58, 237, 0.12);
+}
+body.nx-studio.nx-light .why-card h3,
+body.nx-studio.nx-light .faq-card h3,
+body.nx-studio.nx-light .rev-card strong,
+body.nx-studio.nx-light .rev-card p,
+body.nx-studio.nx-light .sx-work-meta h3,
+body.nx-studio.nx-light .sx-incl b {
+  color: #171225;
+}
+body.nx-studio.nx-light .order-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(243, 238, 252, 0.96));
+  border-color: rgba(124, 58, 237, 0.22);
+  box-shadow: 0 20px 50px rgba(88, 28, 135, 0.12);
+}
+body.nx-studio.nx-light .order-benefits {
+  background: rgba(124, 58, 237, 0.05);
+  border-right-color: rgba(124, 58, 237, 0.14);
+  border-bottom-color: rgba(124, 58, 237, 0.14);
+}
+body.nx-studio.nx-light .order-benefits h3,
+body.nx-studio.nx-light .order-form-title,
+body.nx-studio.nx-light .order-benefits li {
+  color: #171225;
+}
+body.nx-studio.nx-light .order-form label span {
+  color: #5b5270;
+}
+body.nx-studio.nx-light .support-modal {
+  background: #ffffff;
+  border-color: rgba(124, 58, 237, 0.25);
+  color: #171225;
+  box-shadow: 0 30px 80px rgba(40, 20, 80, 0.25);
+}
+body.nx-studio.nx-light .modal-backdrop {
+  background: rgba(40, 30, 70, 0.4);
+}
+body.nx-studio.nx-light .modal-x {
+  color: #4b4360;
+}
+body.nx-studio.nx-light .sj-cta h2 {
+  color: #171225;
+}
+body.nx-studio.nx-light .st-logo b {
+  color: #171225;
+}

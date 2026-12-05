@@ -4,31 +4,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { LANGS, dict } from '@/components/i18n';
 import { applyAppData, useAppSite } from '@/components/appData';
 import NexoraChat from '@/components/NexoraChat';
-import {
-  extra,
-  ScrollProgress,
-  TechStrip,
-  StatsRow,
-  IncludedSection,
-  ProcessSection,
-  CtaBanner,
-  FaqItem,
-  SiteFooter,
-} from '@/components/extra';
+import { extra, ScrollProgress, ProcessSection, CtaBanner, FaqItem, SiteFooter } from '@/components/extra';
+import { sales, QuickForm, OrderModal, IncludedGrid, MobileBar } from '@/components/sales';
 
 const MONO_URL = 'https://send.monobank.ua/jar/A5b5mA3d2';
 const IBAN = 'SK60 0200 0000 0050 2575 0257';
 const GAS_EXEC =
   'https://script.google.com/macros/s/AKfycbzgkzDQx_eGsSI5vudKtRHmMOqZtqggbxGO4ZOcETjUflIAOpwOxgnLDJd3ioz72FDK/exec';
 const BLOCKED_REVIEWS = new Set(['r_1782853940234', 'r_1782835228464']);
-const TRUST_AVATARS = [
-  '/Public/Image/avatars/a1.png',
-  '/Public/Image/avatars/a2.png',
-  '/Public/Image/avatars/a3.png',
-  '/Public/Image/avatars/a4.png',
-  '/Public/Image/avatars/a5.png',
-];
-
 function useReveal(lang, dataKey) {
   useEffect(() => {
     const mark = () => {
@@ -166,11 +149,7 @@ export default function PremiumSite() {
   const appSite = useAppSite();
   const baseT = dict[lang] || dict.uk;
   const t = useMemo(() => applyAppData(baseT, appSite, lang), [baseT, appSite, lang]);
-  // Первый экран показывает настоящие работы студии (скриншоты проектов), без выдуманных цифр
-  const shots = (t.projects || []).filter((p) => p && p.img && p.href);
-  const shotMain = shots[1] || shots[0];
-  const shotSide = shots[0] || shots[1];
-  const shotWide = shots[2] || shots[0];
+  const s = sales[lang] || sales.uk;
   const ex = extra[lang] || extra.uk;
   const [theme, setTheme] = useState(readInitialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -178,6 +157,8 @@ export default function PremiumSite() {
   const [copied, setCopied] = useState(false);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [orderBusy, setOrderBusy] = useState(false);
+  const [orderOpen, setOrderOpen] = useState(false);
+  const [orderType, setOrderType] = useState('');
   const [form, setForm] = useState({
     name: '',
     contact: '',
@@ -185,14 +166,8 @@ export default function PremiumSite() {
     budget: '',
     message: '',
   });
-  const portfolioRef = useRef(null);
   const reviews = useReviews(t.demoReviews);
   useReveal(lang, appSite);
-
-  // Работы из приложения добавляются в начало ленты — не даём браузеру «уехать» ко второй карточке.
-  useEffect(() => {
-    if (portfolioRef.current) portfolioRef.current.scrollLeft = 0;
-  }, [appSite]);
 
   const changeLang = (code) => {
     setLang(code);
@@ -244,16 +219,12 @@ export default function PremiumSite() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // Кнопки «Замовити» открывают окно заявки поверх страницы — без прокрутки к форме внизу.
   const openOrder = (type) => {
     if (type) setForm((f) => ({ ...f, type }));
     setMenuOpen(false);
-    const target = document.getElementById('order-form') || document.getElementById('contact');
-    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    window.setTimeout(() => {
-      document.getElementById('order-name')?.focus();
-      document.getElementById('order-panel')?.classList.add('pulse');
-      window.setTimeout(() => document.getElementById('order-panel')?.classList.remove('pulse'), 1200);
-    }, 380);
+    setOrderType(type || '');
+    setOrderOpen(true);
   };
 
   const openReview = () => {
@@ -293,14 +264,6 @@ export default function PremiumSite() {
     }
   };
 
-  const scrollPortfolio = (dir) => {
-    const el = portfolioRef.current;
-    if (!el) return;
-    const card = el.querySelector('.pf-card');
-    const step = (card?.offsetWidth || 340) + 18;
-    el.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
-
   const visibleReviews = () => {
     if (!reviews.length) return [];
     const out = [];
@@ -315,7 +278,6 @@ export default function PremiumSite() {
       <ScrollProgress />
       <div className="studio-glow a" aria-hidden />
       <div className="studio-glow b" aria-hidden />
-      <div className="studio-waves" aria-hidden />
 
       <header className="st-header loved-header">
         <a className="st-logo" href="#home" aria-label="Sajtor">
@@ -323,17 +285,14 @@ export default function PremiumSite() {
           <b>Sajtor</b>
         </a>
         <nav className={`st-nav loved-nav ${menuOpen ? 'open' : ''}`}>
-          <a className="active" href="#home" onClick={() => setMenuOpen(false)}>
-            {t.nav.home}
-          </a>
-          <a href="#features" onClick={() => setMenuOpen(false)}>
-            {t.nav.features}
-          </a>
           <a href="#services" onClick={() => setMenuOpen(false)}>
             {t.nav.pricing}
           </a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>
-            {t.nav.about}
+          <a href="#portfolio" onClick={() => setMenuOpen(false)}>
+            {t.nav.portfolio}
+          </a>
+          <a href="#reviews" onClick={() => setMenuOpen(false)}>
+            {t.reviewsKicker}
           </a>
           <a href="#faq" onClick={() => setMenuOpen(false)}>
             {t.nav.faq}
@@ -364,7 +323,7 @@ export default function PremiumSite() {
             <i className={`fa-solid ${theme === 'light' ? 'fa-moon' : 'fa-sun'}`} />
           </button>
           <button type="button" className="btn-primary btn-get-started" onClick={() => openOrder()}>
-            {t.getStarted}
+            {t.orderSite}
           </button>
           <button type="button" className="st-burger" aria-label={t.menu} onClick={() => setMenuOpen((v) => !v)}>
             <span />
@@ -374,115 +333,60 @@ export default function PremiumSite() {
       </header>
 
       <main>
-        <section className="st-hero loved-hero" id="home">
-          <div className="hero-bg" aria-hidden>
-            <span className="wave w1" />
-            <span className="wave w2" />
-            <span className="wave w3" />
-          </div>
-          <div className="hero-copy">
-            <span className="hero-badge loved-badge">
-              <span aria-hidden>🚀</span> {t.shellBadge}
-            </span>
+        <section className="sx-hero" id="home">
+          <div className="sx-hero-copy">
+            <span className="sx-badge">{s.badge}</span>
             <h1>
-              <span className="brand-line">{t.shellBrand}</span>
-              <span className="grad-line">{t.shellGrow}</span>
-              <span className="plain-line">{t.shellSmarter}</span>
+              <span className="grad-line">{s.h1a}</span>
+              <span className="plain-line">{s.h1b}</span>
             </h1>
-            <p>{t.shellSub}</p>
-            <div className="hero-cta">
+            <p className="sx-sub">{s.sub}</p>
+            <div className="sx-hero-cta">
               <button type="button" className="btn-primary btn-start-site" onClick={() => openOrder()}>
-                {t.startAds}
+                {s.primary} →
               </button>
-              <a className="btn-outline play" href="#features">
-                <span className="play-ico" aria-hidden>
-                  ▶
-                </span>
-                {t.learnMore}
+              <a className="btn-outline" href="#services">
+                {s.prices}
               </a>
             </div>
-            <div className="social-proof">
-              <div className="avatars" aria-hidden>
-                {TRUST_AVATARS.map((src) => (
-                  <img key={src} src={src} alt="" width={34} height={34} />
-                ))}
-              </div>
-              <div className="proof-text">
-                <b>{t.trustedBy}</b>
-                <span className="proof-sep" aria-hidden />
-                <span className="stars" aria-label="5 stars">
-                  ★★★★★
-                </span>
-              </div>
-            </div>
+            <ul className="sx-checks">
+              {t.formBenefits.map((b) => (
+                <li key={b}>
+                  <i className="fa-solid fa-check" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+            <p className="sx-callline">
+              {s.callLabel} <a href="tel:+380995228560">{t.phone}</a>
+            </p>
           </div>
-          {shotMain && shotSide ? (
-          <div className="hero-visual" aria-hidden>
-            <div className="glass-stack loved-dash">
-              <div className="glass-panel main-panel dash-panel">
-                <div className="panel-chrome">
-                  <i />
-                  <i />
-                  <i />
-                  <em>{shotMain.href.replace(/^https?:\/\/(www\.)?/, '')}</em>
-                </div>
-                <div className="sj-shot">
-                  <img src={shotMain.img} alt="" width={1858} height={958} />
-                </div>
-              </div>
-              <div className="glass-panel float-card campaign-card sj-card">
-                <div className="float-thumb sj-thumb">
-                  <img src={shotSide.img} alt="" width={48} height={48} />
-                </div>
-                <div className="camp-body">
-                  <div className="camp-top">
-                    <strong>{shotSide.name}</strong>
-                    <span className="status">
-                      <i /> {t.dash.live}
-                    </span>
-                  </div>
-                  <small className="sj-card-sub">{shotSide.href.replace(/^https?:\/\/(www\.)?/, '')}</small>
-                </div>
-              </div>
-            </div>
-          </div>
-          ) : null}
-          <div className="hero-features" id="features">
-            {t.featItems.map((f) => (
-              <div className="hf-item" key={f.title}>
-                <div className="hf-ico">
-                  <i className={`fa-solid ${f.icon}`} />
-                </div>
-                <div>
-                  <b>{f.title}</b>
-                  <span>{f.text}</span>
-                </div>
-              </div>
-            ))}
-          </div>
+          <aside className="sx-quote" aria-label={s.quoteTitle}>
+            <h2>{s.quoteTitle}</h2>
+            <p>{s.quoteLead}</p>
+            <QuickForm t={t} s={s} variant="hero" />
+          </aside>
         </section>
-
-        <StatsRow t={t} ex={ex} lang={lang} />
-        <TechStrip ex={ex} />
 
         <section className="st-section" id="services">
           <div className="sec-head reveal">
-            <span className="kicker">{t.servicesKicker}</span>
-            <h2>{t.servicesTitle}</h2>
+            <span className="kicker">{s.priceKicker}</span>
+            <h2>{s.priceTitle}</h2>
+            <p>{s.priceLead}</p>
           </div>
           <div className="svc-grid">
-            {t.services.map((s) => (
-              <article key={s.id} className={`svc-card reveal ${s.accent ? 'accent' : ''}`}>
+            {t.services.map((sv) => (
+              <article key={sv.id} className={`svc-card reveal ${sv.accent ? 'accent' : ''}`}>
                 <div className="svc-top">
-                  <span className="num">{s.num}</span>
-                  <i className={`fa-solid ${s.icon}`} />
+                  <span className="num">{sv.num}</span>
+                  <i className={`fa-solid ${sv.icon}`} />
                 </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <b className="price">{s.price}</b>
-                {s.items?.length ? (
+                <h3>{sv.title}</h3>
+                <p>{sv.text}</p>
+                <b className="price">{sv.price}</b>
+                {sv.items?.length ? (
                   <ul>
-                    {s.items.map((it) => (
+                    {sv.items.map((it) => (
                       <li key={it}>
                         <i className="fa-solid fa-check" />
                         {it}
@@ -490,15 +394,50 @@ export default function PremiumSite() {
                     ))}
                   </ul>
                 ) : null}
-                <button type="button" className="btn-primary" onClick={() => openOrder(s.id)}>
-                  {s.cta}
+                <button type="button" className="btn-primary" onClick={() => openOrder(sv.id)}>
+                  {sv.cta}
                 </button>
               </article>
             ))}
           </div>
+          <div className="sx-help reveal">
+            <div>
+              <b>{s.helpTitle}</b>
+              <span>{s.helpText}</span>
+            </div>
+            <button type="button" className="btn-outline" onClick={() => openOrder()}>
+              {s.helpBtn}
+            </button>
+          </div>
         </section>
 
-        <IncludedSection t={t} ex={ex} shot={shotWide} openOrder={openOrder} />
+        <IncludedGrid ex={ex} />
+
+        <section className="st-section" id="portfolio">
+          <div className="sec-head reveal">
+            <span className="kicker">{t.portfolioKicker}</span>
+            <h2>{s.worksTitle}</h2>
+            <p>{t.portfolioLead}</p>
+          </div>
+          <div className="sx-works">
+            {t.projects.slice(0, 6).map((p) => {
+              const Tag = p.href ? 'a' : 'div';
+              const linkProps = p.href ? { href: p.href, target: '_blank', rel: 'noopener noreferrer' } : {};
+              return (
+                <Tag key={p.name} className="sx-work reveal" {...linkProps}>
+                  <div className="sx-work-img">{p.img ? <img src={p.img} alt={p.name} loading="lazy" /> : null}</div>
+                  <div className="sx-work-meta">
+                    <h3>{p.name}</h3>
+                    {p.text ? <p>{p.text}</p> : null}
+                    {p.href ? <span>{t.viewProject} →</span> : null}
+                  </div>
+                </Tag>
+              );
+            })}
+          </div>
+        </section>
+
+        <CtaBanner t={t} ex={ex} openOrder={openOrder} />
 
         <section className="st-section" id="about">
           <div className="sec-head reveal">
@@ -519,43 +458,6 @@ export default function PremiumSite() {
         </section>
 
         <ProcessSection ex={ex} />
-
-        <section className="st-section" id="portfolio">
-          <div className="sec-head row reveal">
-            <div>
-              <span className="kicker">{t.portfolioKicker}</span>
-              <h2>{t.portfolioTitle}</h2>
-              <p>{t.portfolioLead}</p>
-            </div>
-            <div className="pf-arrows">
-              <button type="button" onClick={() => scrollPortfolio(-1)} aria-label="Prev">
-                ←
-              </button>
-              <button type="button" onClick={() => scrollPortfolio(1)} aria-label="Next">
-                →
-              </button>
-            </div>
-          </div>
-          <div className="pf-track" ref={portfolioRef}>
-            {t.projects.map((p) => (
-              <article key={p.name} className="pf-card reveal">
-                <div className="pf-media">{p.img ? <img src={p.img} alt={p.name} loading="lazy" /> : null}</div>
-                <div className="pf-meta">
-                  {p.tag ? <span>{p.tag}</span> : null}
-                  <h3>{p.name}</h3>
-                  {p.text ? <p>{p.text}</p> : null}
-                  {p.href ? (
-                    <a href={p.href} target="_blank" rel="noopener noreferrer">
-                      {t.viewProject} →
-                    </a>
-                  ) : null}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <CtaBanner t={t} ex={ex} openOrder={openOrder} />
 
         <section className="st-section" id="reviews">
           <div className="sec-head row reveal">
@@ -620,7 +522,7 @@ export default function PremiumSite() {
           </div>
           <div className="faq-grid">
             {[...t.faqItems, ...ex.faqMore].map(([q, a], i) => (
-              <FaqItem key={q} q={q} a={a} defaultOpen={i < 3} />
+              <FaqItem key={q} q={q} a={a} defaultOpen={i === 0} />
             ))}
           </div>
         </section>
@@ -737,6 +639,9 @@ export default function PremiumSite() {
       </main>
 
       <SiteFooter t={t} ex={ex} />
+
+      <MobileBar t={t} s={s} onOrder={() => openOrder()} />
+      <OrderModal t={t} s={s} open={orderOpen} type={orderType} onClose={() => setOrderOpen(false)} />
 
       <NexoraChat t={t} lang={lang} onOrder={() => openOrder()} />
 
