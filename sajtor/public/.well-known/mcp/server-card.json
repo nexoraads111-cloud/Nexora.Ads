@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.sajtor/web-studio",
+  "version": "1.0.0",
+  "title": "Sajtor — web studio",
+  "description": "Read-only MCP server of the Sajtor web studio (Bratislava, Slovakia): services and prices, portfolio and contacts. No write tools, no authentication.",
+  "websiteUrl": "https://sajtor.com/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.nexoraads.online/api/public/mcp"
+    }
+  ],
+  "supportedProtocolVersions": ["2025-06-18", "2025-03-26", "2024-11-05"],
+  "serverInfo": {
+    "name": "sajtor-mcp",
+    "title": "Sajtor — web studio",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://app.nexoraads.online/api/public/mcp"
+  },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": { "required": false }
+}

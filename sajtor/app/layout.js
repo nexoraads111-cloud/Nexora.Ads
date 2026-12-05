@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import { siteGraph, ld } from '@/components/jsonld';
 
 const GA_MEASUREMENT_ID = 'G-LGPZQYFVFR';
 
@@ -47,29 +48,6 @@ export const metadata = {
   verification: { other: { 'google-site-verification': 'google56c6b547d4fd3ea7' } },
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': 'https://sajtor.com/#organization',
-      name: 'Sajtor',
-      url: 'https://sajtor.com/',
-      logo: 'https://sajtor.com/Public/Image/apple-touch-icon-57x57.png',
-      email: 'nexora.ads111@gmail.com',
-      telephone: ['+380995228560', '+380950761194'],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://sajtor.com/#website',
-      url: 'https://sajtor.com/',
-      name: 'Sajtor',
-      publisher: { '@id': 'https://sajtor.com/#organization' },
-      inLanguage: ['uk', 'en', 'ru'],
-    },
-  ],
-};
-
 export default function RootLayout({ children }) {
   return (
     <html lang="uk">
@@ -77,10 +55,6 @@ export default function RootLayout({ children }) {
         <link href="/Public/Image/apple-touch-icon-57x57.png" rel="icon" type="image/png" />
         <link href="/Public/Image/apple-touch-icon-57x57.png" rel="apple-touch-icon" sizes="57x57" />
         <link href="/Public/Image/apple-touch-icon-180x180.png" rel="apple-touch-icon" sizes="180x180" />
-        <link rel="canonical" href="https://sajtor.com/" />
-        <link rel="alternate" hrefLang="uk" href="https://sajtor.com/" />
-        <link rel="alternate" hrefLang="en" href="https://sajtor.com/" />
-        <link rel="alternate" hrefLang="ru" href="https://sajtor.com/" />
         <meta name="google-site-verification" content="google56c6b547d4fd3ea7" />
         <meta name="theme-color" content="#07060c" />
         <link href="https://fonts.googleapis.com" rel="preconnect" />
@@ -102,7 +76,7 @@ export default function RootLayout({ children }) {
           }}
         />
         <link href="/css/premium.css" rel="stylesheet" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(siteGraph) }} />
       </head>
       <body className="nx-premium nx-studio">
         {children}

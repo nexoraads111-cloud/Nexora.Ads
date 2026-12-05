@@ -430,6 +430,8 @@ export function SiteFooter({ t, ex }) {
           <a href={`mailto:${t.email}`}>{t.email}</a>
           <a href="tel:+380995228560">{t.phone}</a>
           <a href="tel:+380950761194">{t.phone2}</a>
+          <a href="/about/">{t.nav.about}</a>
+          <a href="/contact/">{t.nav.contact}</a>
           <a href="/privacy/">{t.privacy}</a>
         </div>
       </div>

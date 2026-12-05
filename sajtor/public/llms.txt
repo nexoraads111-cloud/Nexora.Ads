@@ -1,0 +1,33 @@
+# Sajtor
+
+> Sajtor is a web studio in Bratislava, Slovakia. We build landing pages, business websites and online stores — modern design, fast loading, clear structure. We work online across Europe in Ukrainian, English and Russian.
+
+Prices are in euros and are starting prices ("from"). Orders are placed through the request form on the website or by email.
+
+## Services
+
+- [Landing Page](https://sajtor.com/#services): a selling one-pager for a single offer or service — from €150
+- [Business Website](https://sajtor.com/#services): a multi-page company site with services and trust — from €300
+- [Online Store](https://sajtor.com/#services): a catalog store with a smooth checkout flow — from €600
+- [Website Redesign](https://sajtor.com/#services): refresh of an existing site (look, speed, structure) — from €100
+
+## Pages
+
+- [Home](https://sajtor.com/): services, portfolio, FAQ and the request form (Markdown version: https://sajtor.com/index.md)
+- [About](https://sajtor.com/about/): who we are and how we work
+- [Contact](https://sajtor.com/contact/): email, phones, location
+- [Privacy policy](https://sajtor.com/privacy/): how request-form data is handled
+
+## Contact
+
+- Email: nexora.ads111@gmail.com
+- Phone: +380 99 522 8560, +380 95 076 1194
+- Location: Bratislava, Slovakia (working remotely)
+- Languages: Ukrainian, English, Russian
+- Instagram: https://instagram.com/vladislav.ads
+
+## For agents
+
+- [MCP Server Card](https://sajtor.com/.well-known/mcp/server-card.json): describes a read-only MCP server (services and prices, portfolio, contacts); endpoint https://app.nexoraads.online/api/public/mcp
+- [Sitemap](https://sajtor.com/sitemap.xml)
+- Content signals (see robots.txt): search and AI input are allowed, AI model training is not.

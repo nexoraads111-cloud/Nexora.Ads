@@ -1,6 +1,7 @@
 export const metadata = {
   title: 'Політика конфіденційності',
   description: 'Політика конфіденційності Sajtor — веб-студія.',
+  alternates: { canonical: 'https://sajtor.com/privacy/' },
 };
 
 export default function PrivacyPage() {
