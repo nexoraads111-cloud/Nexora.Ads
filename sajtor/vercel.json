@@ -1,42 +1,34 @@
 {
-  "headers": [
+  "routes": [
     {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Link",
-          "value": "</llms.txt>; rel=\"llms-txt\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
-        },
-        { "key": "Vary", "value": "Accept" }
-      ]
-    },
-    {
-      "source": "/",
+      "src": "^/$",
       "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
-      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
+      "dest": "/index.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept",
+        "Link": "</llms.txt>; rel=\"llms-txt\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+      }
     },
     {
-      "source": "/index.md",
-      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
+      "src": "^/$",
+      "headers": {
+        "Vary": "Accept",
+        "Link": "</llms.txt>; rel=\"llms-txt\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+      },
+      "continue": true
     },
+    { "src": "^/index\\.md$", "headers": { "Content-Type": "text/markdown; charset=utf-8" }, "continue": true },
+    { "src": "^/llms\\.txt$", "headers": { "Content-Type": "text/plain; charset=utf-8" }, "continue": true },
     {
-      "source": "/llms.txt",
-      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+      "src": "^/\\.well-known/mcp/server-card\\.json$",
+      "headers": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "continue": true
     },
-    {
-      "source": "/.well-known/mcp/server-card.json",
-      "headers": [
-        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
-      ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
-      "destination": "/index.md"
-    }
+    { "handle": "filesystem" }
   ]
 }
