@@ -4,6 +4,17 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { LANGS, dict } from '@/components/i18n';
 import { applyAppData, useAppSite } from '@/components/appData';
 import NexoraChat from '@/components/NexoraChat';
+import {
+  extra,
+  ScrollProgress,
+  TechStrip,
+  StatsRow,
+  IncludedSection,
+  ProcessSection,
+  CtaBanner,
+  FaqItem,
+  SiteFooter,
+} from '@/components/extra';
 
 const MONO_URL = 'https://send.monobank.ua/jar/A5b5mA3d2';
 const IBAN = 'SK60 0200 0000 0050 2575 0257';
@@ -159,6 +170,8 @@ export default function PremiumSite() {
   const shots = (t.projects || []).filter((p) => p && p.img && p.href);
   const shotMain = shots[1] || shots[0];
   const shotSide = shots[0] || shots[1];
+  const shotWide = shots[2] || shots[0];
+  const ex = extra[lang] || extra.uk;
   const [theme, setTheme] = useState(readInitialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
@@ -299,6 +312,7 @@ export default function PremiumSite() {
 
   return (
     <div className="studio">
+      <ScrollProgress />
       <div className="studio-glow a" aria-hidden />
       <div className="studio-glow b" aria-hidden />
       <div className="studio-waves" aria-hidden />
@@ -448,6 +462,9 @@ export default function PremiumSite() {
           </div>
         </section>
 
+        <StatsRow t={t} ex={ex} />
+        <TechStrip ex={ex} />
+
         <section className="st-section" id="services">
           <div className="sec-head reveal">
             <span className="kicker">{t.servicesKicker}</span>
@@ -481,6 +498,8 @@ export default function PremiumSite() {
           </div>
         </section>
 
+        <IncludedSection t={t} ex={ex} shot={shotWide} openOrder={openOrder} />
+
         <section className="st-section" id="about">
           <div className="sec-head reveal">
             <span className="kicker">{t.whyKicker}</span>
@@ -498,6 +517,8 @@ export default function PremiumSite() {
             ))}
           </div>
         </section>
+
+        <ProcessSection ex={ex} />
 
         <section className="st-section" id="portfolio">
           <div className="sec-head row reveal">
@@ -533,6 +554,8 @@ export default function PremiumSite() {
             ))}
           </div>
         </section>
+
+        <CtaBanner t={t} ex={ex} openOrder={openOrder} />
 
         <section className="st-section" id="reviews">
           <div className="sec-head row reveal">
@@ -596,11 +619,8 @@ export default function PremiumSite() {
             <h2>{t.faqTitle}</h2>
           </div>
           <div className="faq-grid">
-            {t.faqItems.map(([q, a]) => (
-              <article key={q} className="faq-card reveal in">
-                <h3>{q}</h3>
-                <p>{a}</p>
-              </article>
+            {[...t.faqItems, ...ex.faqMore].map(([q, a], i) => (
+              <FaqItem key={q} q={q} a={a} defaultOpen={i < 3} />
             ))}
           </div>
         </section>
@@ -716,30 +736,7 @@ export default function PremiumSite() {
         </section>
       </main>
 
-      <footer className="st-footer">
-        <div className="foot-brand">
-          <a className="st-logo" href="#home">
-            <span className="st-mark">S</span>
-            <b>{t.brand}</b>
-          </a>
-          <p>{t.footerBlurb}</p>
-        </div>
-        <nav>
-          <a href="#home">{t.nav.home}</a>
-          <a href="#services">{t.nav.services}</a>
-          <a href="#portfolio">{t.nav.portfolio}</a>
-          <a href="#about">{t.nav.about}</a>
-          <a href="#contact">{t.nav.contact}</a>
-          <a href="/privacy/">{t.privacy}</a>
-        </nav>
-        <div className="foot-contacts">
-          <a href={`mailto:${t.email}`}>{t.email}</a>
-          <a href="tel:+380995228560">{t.phone}</a>
-        </div>
-        <p className="copy">
-          © {new Date().getFullYear()} {t.brand}. {t.footerCopy}
-        </p>
-      </footer>
+      <SiteFooter t={t} ex={ex} />
 
       <NexoraChat t={t} lang={lang} onOrder={() => openOrder()} />
 
