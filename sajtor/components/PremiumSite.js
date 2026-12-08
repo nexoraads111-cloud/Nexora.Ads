@@ -41,13 +41,20 @@ function useReveal(lang, dataKey) {
   }, [lang, dataKey]);
 }
 
+// Служебная метка типа записи («Отзыв» и т. п.) — не роль и не проект, на карточке её не показываем.
+const GENERIC_ROLE = /^(отзыв|відгук|review|reviews|recenzia|recenzie|testimonial)$/i;
+const roleOf = (v) => {
+  const t = String(v || '').trim();
+  return GENERIC_ROLE.test(t) ? '' : t;
+};
+
 function normalizeReview(r) {
   const text = String(r?.text || '').trim();
   if (text.length < 8) return null;
   return {
     text: text.slice(0, 420),
     name: String(r?.name || 'Client').trim() || 'Client',
-    title: String(r?.title || r?.type || '').trim(),
+    title: roleOf(r?.title || r?.type),
     rating: Math.max(1, Math.min(5, Number(r?.rating) || 5)),
   };
 }
