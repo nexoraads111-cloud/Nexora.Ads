@@ -10,10 +10,11 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--bar-h) + 8px);
 }
+/* Горизонтальную прокрутку гасит clip из premium.css: hidden на body сломал бы прилипающую шапку */
 body.nx-studio {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
-body.nx-studio.nav-open {
+html.nav-open {
   overflow: hidden;
 }
 .st-section,
@@ -193,6 +194,9 @@ body.nx-studio.nx-light .st-burger span {
   margin-bottom: 22px;
 }
 .hero2 h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin: 0 0 20px;
   font-size: clamp(2.35rem, 5vw, 4.1rem);
   line-height: 1.04;
@@ -437,6 +441,11 @@ a.hs-card:hover {
 .hs-dots button.on {
   width: 28px;
   background: var(--purple);
+}
+
+/* контакты: столько колонок, сколько помещается */
+.contact-clean {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
 /* ---------- цены: аккуратнее на планшете и телефоне ---------- */
@@ -1191,9 +1200,6 @@ body.nx-studio.nx-light .lf-chips label.on {
 body.nx-studio.nx-light .lf-fail {
   color: #991b1b;
 }
-body.nx-studio.nx-light .st-nav {
-  background: #ffffff;
-}
 body.nx-studio.nx-light .sx-mobbar {
   background: rgba(255, 255, 255, 0.94);
 }
@@ -1230,6 +1236,10 @@ body.nx-studio.nx-light .sx-mobbar {
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(16px);
     z-index: 70;
+  }
+  body.nx-studio.nx-light .st-nav {
+    background: #ffffff;
+    box-shadow: 0 30px 60px rgba(40, 20, 80, 0.2);
   }
   .st-nav.open {
     display: flex;
