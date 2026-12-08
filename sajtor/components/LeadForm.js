@@ -128,6 +128,7 @@ export default function LeadForm({ t, s, lang, variant, defaultType, onDone }) {
         <input
           ref={nameRef}
           id={`${uid}-name`}
+          type="text"
           name="name"
           autoComplete="name"
           placeholder={u.fNamePh}
@@ -199,7 +200,9 @@ export default function LeadForm({ t, s, lang, variant, defaultType, onDone }) {
 
       <button type="button" className="lf-more" aria-expanded={more} aria-controls={`${uid}-more`} onClick={() => setMore((v) => !v)}>
         <i className={`fa-solid ${more ? 'fa-minus' : 'fa-plus'}`} aria-hidden />
-        {more ? u.fLess : u.fMore} <em>({u.optional})</em>
+        <span>
+          {more ? u.fLess : u.fMore} <em>({u.optional})</em>
+        </span>
       </button>
 
       <div id={`${uid}-more`} className={`lf-extra ${more ? 'open' : ''}`}>

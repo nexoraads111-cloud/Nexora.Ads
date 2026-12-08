@@ -891,9 +891,7 @@ a.pw-card:hover .pw-go i {
   font-size: 0.86rem;
   font-weight: 700;
 }
-.lf input[type='text'],
-.lf input[type='email'],
-.lf input[type='tel'],
+.lf input:not([type='radio']):not([type='checkbox']),
 .lf textarea {
   width: 100%;
   min-height: 52px;
@@ -1003,11 +1001,14 @@ body.nx-studio.nx-light .lf-err {
 }
 .lf-more {
   align-self: flex-start;
+  width: auto;
   min-height: 44px;
   display: inline-flex;
+  justify-content: flex-start;
   align-items: center;
   gap: 9px;
   padding: 0 4px;
+  text-align: left;
   border: 0;
   background: transparent;
   color: var(--lavender);
@@ -1016,6 +1017,7 @@ body.nx-studio.nx-light .lf-err {
   cursor: pointer;
 }
 .lf-more i {
+  flex: 0 0 22px;
   width: 22px;
   height: 22px;
   display: grid;
@@ -1328,10 +1330,13 @@ body.nx-studio.nx-light .sx-mobbar {
     right: 8px;
   }
 
-  /* первый экран: помещается в один экран телефона */
+  /* первый экран: помещается в один экран телефона, витрина уходит в «Наши проекты» */
   .hero2 {
-    justify-content: flex-start;
-    padding: 20px 16px 72px;
+    justify-content: center;
+    padding: 20px 16px 92px;
+  }
+  .hero2 .hs {
+    display: none;
   }
   .hero2 .sx-badge {
     margin-bottom: 16px;
