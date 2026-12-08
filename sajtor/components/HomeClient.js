@@ -9,7 +9,7 @@ export default function HomeClient() {
       <PremiumSite />
       <Script src="/js/nexora-config.js?v=42" strategy="beforeInteractive" />
       <Script src="/js/portal-auth.js?v=42" strategy="afterInteractive" />
-      <Script src="/js/nexora-boot.js?v=44" strategy="afterInteractive" />
+      <Script src="/js/nexora-boot.js?v=45" strategy="afterInteractive" />
     </>
   );
 }

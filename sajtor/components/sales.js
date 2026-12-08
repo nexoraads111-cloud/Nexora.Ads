@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
+import LeadForm from '@/components/LeadForm';
 
 /**
- * Продающие блоки Sajtor: первый экран с быстрой заявкой, окно заказа, «что входит», мобильная панель.
+ * Продающие блоки Sajtor: тексты первого экрана, окно заказа, «что входит», мобильная панель.
  * Только то, что уже есть в данных сайта: цены из услуг, контакты, обещания из формы заявки.
- * Заявки уходят тем же каналом, что и форма внизу страницы (window.sendApplication → Google Apps Script).
+ * Форма заявки — components/LeadForm.js (отправка и защита от спама — components/leadClient.js).
  */
 
 const PHONE_TEL = 'tel:+380995228560';
@@ -69,147 +70,39 @@ export const sales = {
     worksTitle: 'Our work',
     call: 'Call us',
   },
-  ru: {
-    badge: 'От €100 · ответим в течение дня',
-    h1a: 'Сайты, которые продают',
-    h1b: 'ваши услуги онлайн.',
-    sub: 'Лендинги, сайты компаний, интернет-магазины и редизайн. Чёткая структура, быстрая загрузка и удобство на телефоне — посетитель сразу видит, что вы предлагаете и как заказать.',
-    primary: 'Заказать сайт',
-    prices: 'Смотреть цены',
-    callLabel: 'Или позвоните:',
-    quoteTitle: 'Получите расчёт',
-    quoteLead: 'Оставьте контакт — ответим лично в течение дня.',
-    quoteBtn: 'Получить расчёт',
-    quoteNote: 'Без навязчивых звонков.',
-    msgOptional: 'Описание проекта (необязательно)',
-    modalTitle: 'Заказать сайт',
-    modalLead: 'Коротко опишите задачу — ответим лично в течение дня.',
-    okTitle: 'Спасибо! Заявка получена.',
-    okText: 'Ответим лично в течение дня.',
-    okAgain: 'Отправить ещё одну',
-    err: 'Не удалось отправить. Напишите на почту или позвоните — контакты ниже.',
-    noMsg: '(без описания)',
-    priceKicker: 'Цены',
-    priceTitle: 'Выберите формат — цена понятна сразу',
-    priceLead: 'Цены указаны «от». Точную стоимость подскажем после короткого обсуждения задачи.',
-    helpTitle: 'Не знаете, что выбрать?',
-    helpText: 'Опишите задачу — подскажем формат под ваш бюджет.',
-    helpBtn: 'Обсудить проект',
-    worksTitle: 'Наши работы',
-    call: 'Позвонить',
+  sk: {
+    badge: 'Od €100 · odpoveď do jedného dňa',
+    h1a: 'Weby, ktoré predávajú',
+    h1b: 'vaše služby online.',
+    sub: 'Landing pages, firemné weby, online obchody a redizajn. Jasná štruktúra, rýchle načítanie a pohodlie na telefóne — návštevník hneď vidí, čo ponúkate a ako objednať.',
+    primary: 'Objednať web',
+    prices: 'Pozrieť ceny',
+    callLabel: 'Alebo zavolajte:',
+    quoteTitle: 'Získajte kalkuláciu',
+    quoteLead: 'Zanechajte kontakt — odpovieme osobne do jedného dňa.',
+    quoteBtn: 'Získať kalkuláciu',
+    quoteNote: 'Bez dotieravých telefonátov.',
+    msgOptional: 'Popis projektu (nepovinné)',
+    modalTitle: 'Objednať web',
+    modalLead: 'Stručne opíšte zadanie — odpovieme osobne do jedného dňa.',
+    okTitle: 'Ďakujeme! Dopyt sme prijali.',
+    okText: 'Odpovieme osobne do jedného dňa.',
+    okAgain: 'Odoslať ďalší',
+    err: 'Nepodarilo sa odoslať. Napíšte e-mail alebo zavolajte — kontakty sú nižšie.',
+    noMsg: '(bez popisu)',
+    priceKicker: 'Ceny',
+    priceTitle: 'Vyberte formát — cena je jasná hneď',
+    priceLead: 'Ceny sú uvedené „od“. Presnú cenu povieme po krátkom rozhovore o zadaní.',
+    helpTitle: 'Neviete, čo vybrať?',
+    helpText: 'Opíšte zadanie — poradíme formát podľa vášho rozpočtu.',
+    helpBtn: 'Prediskutovať projekt',
+    worksTitle: 'Naše práce',
+    call: 'Zavolať',
   },
 };
 
-/** Отправка заявки тем же каналом, что и форма внизу: window.sendApplication (main.js → Google Apps Script). */
-async function submitLead(data) {
-  if (typeof window === 'undefined' || typeof window.sendApplication !== 'function') return false;
-  try {
-    const ok = await window.sendApplication(data, null);
-    return ok !== false;
-  } catch {
-    return false;
-  }
-}
-
-export function QuickForm({ t, s, variant, defaultType, onDone }) {
-  const isModal = variant === 'modal';
-  const [name, setName] = useState('');
-  const [contact, setContact] = useState('');
-  const [type, setType] = useState(defaultType || t.types[0]);
-  const [message, setMessage] = useState('');
-  const [status, setStatus] = useState('idle');
-  const nameRef = useRef(null);
-
-  useEffect(() => {
-    if (defaultType) setType(defaultType);
-  }, [defaultType]);
-
-  useEffect(() => {
-    if (isModal) nameRef.current?.focus();
-  }, [isModal]);
-
-  const options = t.types.includes(type) ? t.types : [type, ...t.types];
-
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    if (status === 'busy') return;
-    if (!name.trim() || !contact.trim()) return;
-    setStatus('busy');
-    const ok = await submitLead({
-      name: name.trim(),
-      contact: contact.trim(),
-      company: type,
-      message: message.trim() || s.noMsg,
-    });
-    if (ok) {
-      setName('');
-      setContact('');
-      setMessage('');
-      setStatus('ok');
-      if (onDone) window.setTimeout(onDone, 1800);
-    } else {
-      setStatus('err');
-    }
-  };
-
-  if (status === 'ok') {
-    return (
-      <div className="sx-ok" role="status">
-        <span className="sx-ok-ico" aria-hidden>
-          <i className="fa-solid fa-check" />
-        </span>
-        <b>{s.okTitle}</b>
-        <span>{s.okText}</span>
-        {!isModal ? (
-          <button type="button" className="btn-ghost" onClick={() => setStatus('idle')}>
-            {s.okAgain}
-          </button>
-        ) : null}
-      </div>
-    );
-  }
-
-  return (
-    <form className="sx-form" onSubmit={onSubmit}>
-      <label>
-        <span>{t.name}</span>
-        <input ref={nameRef} name="name" autoComplete="name" required value={name} onChange={(e) => setName(e.target.value)} />
-      </label>
-      <label>
-        <span>{t.contact}</span>
-        <input name="contact" autoComplete="email" required value={contact} onChange={(e) => setContact(e.target.value)} />
-      </label>
-      <label>
-        <span>{t.projectType}</span>
-        <select name="type" value={type} onChange={(e) => setType(e.target.value)}>
-          {options.map((x) => (
-            <option key={x} value={x}>
-              {x}
-            </option>
-          ))}
-        </select>
-      </label>
-      {isModal ? (
-        <label>
-          <span>{s.msgOptional}</span>
-          <textarea name="message" rows={3} value={message} onChange={(e) => setMessage(e.target.value)} />
-        </label>
-      ) : null}
-      {status === 'err' ? (
-        <p className="sx-err" role="alert">
-          {s.err}
-        </p>
-      ) : null}
-      <button type="submit" className="btn-primary sx-submit" disabled={status === 'busy'}>
-        {status === 'busy' ? t.sending : isModal ? t.sendRequest : s.quoteBtn}
-      </button>
-      {!isModal ? <small className="sx-note">{s.quoteNote}</small> : null}
-    </form>
-  );
-}
-
 /** Окно заявки поверх страницы: кнопки «Замовити» открывают его сразу, без прокрутки вниз. */
-export function OrderModal({ t, s, open, type, onClose }) {
+export function OrderModal({ t, s, lang, open, type, onClose }) {
   useEffect(() => {
     if (!open) return undefined;
     const prev = document.body.style.overflow;
@@ -239,7 +132,7 @@ export function OrderModal({ t, s, open, type, onClose }) {
         </button>
         <h3>{s.modalTitle}</h3>
         <p>{s.modalLead}</p>
-        <QuickForm t={t} s={s} variant="modal" defaultType={type} onDone={onClose} />
+        <LeadForm t={t} s={s} lang={lang} variant="modal" defaultType={type} onDone={onClose} />
         <a className="sx-modal-call" href={PHONE_TEL}>
           <i className="fa-solid fa-phone" /> {t.phone}
         </a>

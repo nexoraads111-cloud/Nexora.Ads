@@ -26,7 +26,7 @@ export const metadata = {
     languages: {
       uk: 'https://sajtor.com/',
       en: 'https://sajtor.com/',
-      ru: 'https://sajtor.com/',
+      sk: 'https://sajtor.com/',
       'x-default': 'https://sajtor.com/',
     },
   },
@@ -85,6 +85,7 @@ export default function RootLayout({ children }) {
           }}
         />
         <link href="/css/premium.css" rel="stylesheet" />
+        <link href="/css/sajtor-v2.css" rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(siteGraph) }} />
       </head>
       <body className="nx-premium nx-studio">

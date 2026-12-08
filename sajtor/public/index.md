@@ -2,7 +2,7 @@
 
 > Modern design, fast loading and a thoughtful structure. We create websites that help your business look professional online.
 
-Sajtor is a web studio based in Bratislava, Slovakia. We build landing pages, business websites and online stores, work online across Europe (Slovakia, Ukraine and other countries) and communicate in Ukrainian, English and Russian.
+Sajtor is a web studio based in Bratislava, Slovakia. We build landing pages, business websites and online stores, work online across Europe (Slovakia, Ukraine and other countries) and communicate in Ukrainian, English and Slovak.
 
 ## Services and prices
 
@@ -21,7 +21,7 @@ Prices are in euros and are starting prices.
 Landing from €150, business site from €300, store from €600, redesign from €100.
 
 **Which languages do you support?**
-Sites and communication in Ukrainian, English, and Russian.
+Sites and communication in Ukrainian, English, and Slovak.
 
 **How do I order?**
 Click "Order a website" or fill in the request form — we get your request instantly.

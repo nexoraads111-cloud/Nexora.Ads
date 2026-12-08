@@ -4,8 +4,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { LANGS, dict } from '@/components/i18n';
 import { applyAppData, useAppSite } from '@/components/appData';
 import NexoraChat from '@/components/NexoraChat';
-import { extra, ScrollProgress, ProcessSection, CtaBanner, FaqItem, SiteFooter } from '@/components/extra';
-import { sales, QuickForm, OrderModal, IncludedGrid, MobileBar } from '@/components/sales';
+import { extra, plural, ScrollProgress, ProcessSection, CtaBanner, FaqAccordion, SiteFooter } from '@/components/extra';
+import { sales, OrderModal, IncludedGrid, MobileBar } from '@/components/sales';
+import { ui } from '@/components/ui';
+import LeadForm from '@/components/LeadForm';
 
 const MONO_URL = 'https://send.monobank.ua/jar/A5b5mA3d2';
 const IBAN = 'SK60 0200 0000 0050 2575 0257';
@@ -132,42 +134,276 @@ function useReviews(fallback) {
   return items;
 }
 
-function readInitialLang() {
-  if (typeof window === 'undefined') return 'uk';
-  const saved = window.localStorage.getItem('nexora_lang');
-  if (saved && dict[saved]) return saved;
+const hostOf = (href) => String(href || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+/** Язык при первом заходе: сохранённый выбор, иначе язык браузера (SK / EN / UA). Вызывается только после загрузки страницы. */
+function detectLang() {
+  try {
+    const saved = window.localStorage.getItem('nexora_lang');
+    if (saved && dict[saved]) return saved;
+  } catch {
+    /* ignore */
+  }
+  const nav = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+  if (nav.startsWith('sk')) return 'sk';
+  if (nav.startsWith('en')) return 'en';
   return 'uk';
 }
 
-function readInitialTheme() {
-  if (typeof window === 'undefined') return 'dark';
-  return window.localStorage.getItem('nexora_theme') === 'light' ? 'light' : 'dark';
+function minPrice(services) {
+  const prices = (services || [])
+    .map((x) => {
+      const m = String(x.price || '').match(/(\d+(?:[.,]\d+)?)/);
+      return m ? Math.round(parseFloat(m[1].replace(',', '.'))) : 0;
+    })
+    .filter((n) => n > 0);
+  return prices.length ? Math.min(...prices) : 0;
+}
+
+/** Выпадающее меню языка: полные названия, текущий отмечен, закрывается по клику снаружи и Esc. */
+function LangMenu({ lang, onChange, title }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const down = (e) => {
+      if (!ref.current?.contains(e.target)) setOpen(false);
+    };
+    const key = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', down);
+    document.addEventListener('keydown', key);
+    return () => {
+      document.removeEventListener('pointerdown', down);
+      document.removeEventListener('keydown', key);
+    };
+  }, [open]);
+  const cur = LANGS.find((l) => l.code === lang) || LANGS[0];
+  return (
+    <div className="lm" ref={ref}>
+      <button
+        type="button"
+        className="lm-btn"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`${title}: ${cur.name}`}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <i className="fa-solid fa-globe" aria-hidden />
+        <b>{cur.label}</b>
+        <i className="fa-solid fa-chevron-down lm-chev" aria-hidden />
+      </button>
+      {open ? (
+        <ul className="lm-list" role="listbox" aria-label={title}>
+          {LANGS.map((l) => (
+            <li key={l.code} role="option" aria-selected={l.code === lang}>
+              <button
+                type="button"
+                className={l.code === lang ? 'on' : ''}
+                onClick={() => {
+                  onChange(l.code);
+                  setOpen(false);
+                }}
+              >
+                <span className="lm-code">{l.label}</span>
+                <span className="lm-name">{l.name}</span>
+                {l.code === lang ? <i className="fa-solid fa-check" aria-hidden /> : null}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+/** Витрина первого экрана: реальные проекты в окне браузера, листаются сами и по точкам. */
+function HeroShowcase({ projects, u, from }) {
+  const list = (projects || []).filter((p) => p.img).slice(0, 5);
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (list.length < 2 || hold) return undefined;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = window.setInterval(() => setI((v) => (v + 1) % list.length), 3800);
+    return () => window.clearInterval(id);
+  }, [list.length, hold]);
+  if (!list.length) return null;
+  const cur = list[i % list.length];
+  const Card = cur.href ? 'a' : 'div';
+  const cardProps = cur.href ? { href: cur.href, target: '_blank', rel: 'noopener noreferrer' } : {};
+  return (
+    <div className="hs" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+      <div className="hs-frame">
+        <div className="hs-bar" aria-hidden>
+          <span className="hs-dot" />
+          <span className="hs-dot" />
+          <span className="hs-dot" />
+          <span className="hs-url">
+            <i className="fa-solid fa-lock" />
+            {hostOf(cur.href) || cur.name}
+          </span>
+        </div>
+        <div className="hs-screen">
+          {list.map((x, k) => (
+            <img
+              key={x.name}
+              src={x.img}
+              alt={k === i % list.length ? x.name : ''}
+              className={k === i % list.length ? 'on' : ''}
+              loading={k === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              width="1200"
+              height="750"
+            />
+          ))}
+        </div>
+      </div>
+      <Card className="hs-card" {...cardProps}>
+        <b>{cur.name}</b>
+        {cur.tag ? <span>{cur.tag}</span> : null}
+        {cur.href ? <em>{u.openSite} →</em> : null}
+      </Card>
+      {from ? (
+        <div className="hs-price" aria-hidden>
+          <small>{u.fromPrice}</small>
+          <b>€{from}</b>
+        </div>
+      ) : null}
+      {list.length > 1 ? (
+        <div className="hs-dots">
+          {list.map((x, k) => (
+            <button
+              key={x.name}
+              type="button"
+              className={k === i % list.length ? 'on' : ''}
+              aria-label={x.name}
+              aria-current={k === i % list.length}
+              onClick={() => setI(k)}
+            />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Слайдер отзывов: свайп на телефоне, стрелки и точки на компьютере. Тексты отзывов не меняются. */
+function RevSlider({ reviews, u, lang }) {
+  const trackRef = useRef(null);
+  const [idx, setIdx] = useState(0);
+  const [edge, setEdge] = useState({ start: true, end: true });
+  const n = reviews.length;
+
+  const measure = () => {
+    const el = trackRef.current;
+    if (!el || !el.children.length) return;
+    const step = el.children.length > 1 ? el.children[1].offsetLeft - el.children[0].offsetLeft : el.clientWidth;
+    setIdx(Math.min(n - 1, Math.max(0, Math.round(el.scrollLeft / Math.max(step, 1)))));
+    setEdge({ start: el.scrollLeft <= 2, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 });
+  };
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return undefined;
+    let raf = 0;
+    const onScroll = () => {
+      window.cancelAnimationFrame(raf);
+      raf = window.requestAnimationFrame(measure);
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    measure();
+    return () => {
+      window.cancelAnimationFrame(raf);
+      el.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [n]);
+
+  const go = (target) => {
+    const el = trackRef.current;
+    if (!el || !el.children.length) return;
+    const i = Math.min(n - 1, Math.max(0, target));
+    const smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    el.scrollTo({ left: el.children[i].offsetLeft - el.children[0].offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+  };
+
+  const fits = edge.start && edge.end;
+  return (
+    <div className="rv">
+      <div className="rv-track" ref={trackRef} tabIndex={0} role="region" aria-label={u.revGo}>
+        {reviews.map((r, i) => (
+          <blockquote key={`${r.name}-${r.title}-${i}`} className="rv-card">
+            <div className="rv-top">
+              <span className="rv-q" aria-hidden>
+                “
+              </span>
+              <div className="rv-stars" role="img" aria-label={`${r.rating} ${u.revOf}`}>
+                {'★'.repeat(r.rating)}
+                <span>{'★'.repeat(Math.max(0, 5 - r.rating))}</span>
+              </div>
+            </div>
+            <p>{r.text}</p>
+            <footer>
+              <span className="rv-avatar" aria-hidden>
+                {(r.name || 'C').slice(0, 1).toUpperCase()}
+              </span>
+              <div>
+                <strong>{r.name}</strong>
+                {r.title ? <em>{r.title}</em> : null}
+              </div>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+      {!fits ? (
+        <div className="rv-ctrl">
+          <button type="button" aria-label={u.revPrev} disabled={edge.start} onClick={() => go(idx - 1)}>
+            <i className="fa-solid fa-arrow-left" aria-hidden />
+          </button>
+          <div className="rv-dots" aria-hidden>
+            {reviews.map((r, i) => (
+              <button key={`${r.name}-${i}`} type="button" tabIndex={-1} className={i === idx ? 'on' : ''} onClick={() => go(i)} />
+            ))}
+          </div>
+          <button type="button" aria-label={u.revNext} disabled={edge.end} onClick={() => go(idx + 1)}>
+            <i className="fa-solid fa-arrow-right" aria-hidden />
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 export default function PremiumSite() {
-  const [lang, setLang] = useState(readInitialLang);
+  const [lang, setLang] = useState('uk');
   const appSite = useAppSite();
   const baseT = dict[lang] || dict.uk;
   const t = useMemo(() => applyAppData(baseT, appSite, lang), [baseT, appSite, lang]);
   const s = sales[lang] || sales.uk;
   const ex = extra[lang] || extra.uk;
-  const [theme, setTheme] = useState(readInitialTheme);
+  const u = ui[lang] || ui.uk;
+  const [theme, setTheme] = useState('dark');
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [reviewIdx, setReviewIdx] = useState(0);
-  const [orderBusy, setOrderBusy] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
   const [orderType, setOrderType] = useState('');
-  const [form, setForm] = useState({
-    name: '',
-    contact: '',
-    type: 'Landing Page',
-    budget: '',
-    message: '',
-  });
   const reviews = useReviews(t.demoReviews);
   useReveal(lang, appSite);
+
+  // Язык и тема читаются после загрузки страницы, чтобы HTML сервера и браузера совпадали.
+  useEffect(() => {
+    setLang(detectLang());
+    try {
+      if (window.localStorage.getItem('nexora_theme') === 'light') setTheme('light');
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   const changeLang = (code) => {
     setLang(code);
@@ -191,22 +427,24 @@ export default function PremiumSite() {
   };
 
   useEffect(() => {
-    document.documentElement.lang = lang === 'uk' ? 'uk' : lang;
-    try {
-      window.localStorage.setItem('nexora_lang', lang);
-    } catch {
-      /* ignore */
-    }
+    document.documentElement.lang = lang;
   }, [lang]);
 
   useEffect(() => {
     document.body.classList.toggle('nx-light', theme === 'light');
-    try {
-      window.localStorage.setItem('nexora_theme', theme);
-    } catch {
-      /* ignore */
-    }
   }, [theme]);
+
+  useEffect(() => {
+    document.body.classList.toggle('nav-open', menuOpen);
+    return () => document.body.classList.remove('nav-open');
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -221,7 +459,6 @@ export default function PremiumSite() {
 
   // Кнопки «Замовити» открывают окно заявки поверх страницы — без прокрутки к форме внизу.
   const openOrder = (type) => {
-    if (type) setForm((f) => ({ ...f, type }));
     setMenuOpen(false);
     setOrderType(type || '');
     setOrderOpen(true);
@@ -242,36 +479,8 @@ export default function PremiumSite() {
     }
   };
 
-  const onOrderSubmit = (e) => {
-    e.preventDefault();
-    if (orderBusy) return;
-    if (!form.name.trim() || !form.contact.trim()) return;
-    setOrderBusy(true);
-    const message = [form.message, form.budget && `Budget: ${form.budget}`].filter(Boolean).join('\n');
-    const msgEl = document.getElementById('order-message');
-    if (msgEl) msgEl.value = message;
-    try {
-      if (typeof window.submitOrder === 'function') window.submitOrder(e);
-      else if (typeof window.sendApplication === 'function') {
-        window.sendApplication(
-          { name: form.name, contact: form.contact, company: form.type, message },
-          e.currentTarget.querySelector('button[type="submit"]')
-        );
-      }
-      setForm({ name: '', contact: '', type: 'Landing Page', budget: '', message: '' });
-    } finally {
-      window.setTimeout(() => setOrderBusy(false), 600);
-    }
-  };
-
-  const visibleReviews = () => {
-    if (!reviews.length) return [];
-    const out = [];
-    for (let i = 0; i < Math.min(3, reviews.length); i += 1) {
-      out.push(reviews[(reviewIdx + i) % reviews.length]);
-    }
-    return out;
-  };
+  const fromPrice = minPrice(t.services);
+  const revCount = reviews.length;
 
   return (
     <div className="studio">
@@ -279,93 +488,93 @@ export default function PremiumSite() {
       <div className="studio-glow a" aria-hidden />
       <div className="studio-glow b" aria-hidden />
 
-      <header className="st-header loved-header">
-        <a className="st-logo" href="#home" aria-label="Sajtor">
-          <span className="st-mark">S</span>
-          <b>Sajtor</b>
-        </a>
-        <nav className={`st-nav loved-nav ${menuOpen ? 'open' : ''}`}>
-          <a href="#services" onClick={() => setMenuOpen(false)}>
-            {t.nav.pricing}
+      <div className={`st-bar ${scrolled ? 'scrolled' : ''}`}>
+        <header className="st-header loved-header">
+          <a className="st-logo" href="#home" aria-label="Sajtor">
+            <span className="st-mark">S</span>
+            <b>Sajtor</b>
           </a>
-          <a href="#portfolio" onClick={() => setMenuOpen(false)}>
-            {t.nav.portfolio}
-          </a>
-          <a href="#reviews" onClick={() => setMenuOpen(false)}>
-            {t.reviewsKicker}
-          </a>
-          <a href="#faq" onClick={() => setMenuOpen(false)}>
-            {t.nav.faq}
-          </a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>
-            {t.nav.contact}
-          </a>
-        </nav>
-        <div className="st-actions loved-actions">
-          <div className="lang-switch" role="group" aria-label="Language">
-            {LANGS.map((l) => (
-              <button
-                key={l.code}
-                type="button"
-                className={lang === l.code ? 'on' : ''}
-                onClick={() => changeLang(l.code)}
-              >
-                {l.label}
-              </button>
-            ))}
+          <nav id="site-nav" className={`st-nav loved-nav ${menuOpen ? 'open' : ''}`} aria-label="Menu">
+            <a href="#services" onClick={() => setMenuOpen(false)}>
+              {t.nav.pricing}
+            </a>
+            <a href="#portfolio" onClick={() => setMenuOpen(false)}>
+              {t.nav.portfolio}
+            </a>
+            <a href="#reviews" onClick={() => setMenuOpen(false)}>
+              {t.reviewsKicker}
+            </a>
+            <a href="#faq" onClick={() => setMenuOpen(false)}>
+              {t.nav.faq}
+            </a>
+            <a href="#contact" onClick={() => setMenuOpen(false)}>
+              {t.nav.contact}
+            </a>
+            <button type="button" className="btn-primary st-nav-order" onClick={() => openOrder()}>
+              {t.orderSite}
+            </button>
+          </nav>
+          <div className="st-actions loved-actions">
+            <LangMenu lang={lang} onChange={changeLang} title={u.langTitle} />
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-label={theme === 'light' ? t.themeDark : t.themeLight}
+              onClick={toggleTheme}
+            >
+              <i className={`fa-solid ${theme === 'light' ? 'fa-moon' : 'fa-sun'}`} />
+            </button>
+            <button type="button" className="btn-primary btn-get-started st-order-top" onClick={() => openOrder()}>
+              {t.orderSite}
+            </button>
+            <button
+              type="button"
+              className="st-burger"
+              aria-label={menuOpen ? u.menuClose : t.menu}
+              aria-expanded={menuOpen}
+              aria-controls="site-nav"
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              <span />
+              <span />
+            </button>
           </div>
-          <button
-            type="button"
-            className="theme-toggle"
-            aria-label={theme === 'light' ? t.themeDark : t.themeLight}
-            onClick={toggleTheme}
-          >
-            <i className={`fa-solid ${theme === 'light' ? 'fa-moon' : 'fa-sun'}`} />
-          </button>
-          <button type="button" className="btn-primary btn-get-started" onClick={() => openOrder()}>
-            {t.orderSite}
-          </button>
-          <button type="button" className="st-burger" aria-label={t.menu} onClick={() => setMenuOpen((v) => !v)}>
-            <span />
-            <span />
-          </button>
-        </div>
-      </header>
+        </header>
+      </div>
+      {menuOpen ? <button type="button" className="st-scrim" aria-label={u.menuClose} onClick={() => setMenuOpen(false)} /> : null}
 
       <main>
-        <section className="sx-hero" id="home">
-          <div className="sx-hero-copy">
-            <span className="sx-badge">{s.badge}</span>
-            <h1>
-              <span className="grad-line">{s.h1a}</span>
-              <span className="plain-line">{s.h1b}</span>
-            </h1>
-            <p className="sx-sub">{s.sub}</p>
-            <div className="sx-hero-cta">
-              <button type="button" className="btn-primary btn-start-site" onClick={() => openOrder()}>
-                {s.primary} →
-              </button>
-              <a className="btn-outline" href="#services">
-                {s.prices}
-              </a>
+        <section className="hero2" id="home">
+          <div className="hero2-in">
+            <div className="hero2-copy">
+              <span className="sx-badge">{s.badge}</span>
+              <h1>
+                <span className="grad-line">{s.h1a}</span>
+                <span className="plain-line">{s.h1b}</span>
+              </h1>
+              <p className="sx-sub">{s.sub}</p>
+              <div className="sx-hero-cta">
+                <button type="button" className="btn-primary btn-start-site" onClick={() => openOrder()}>
+                  {s.primary} →
+                </button>
+                <a className="btn-outline" href="#services">
+                  {s.prices}
+                </a>
+              </div>
+              <ul className="hero2-trust">
+                {u.heroTrust.map((x) => (
+                  <li key={x}>
+                    <i className="fa-solid fa-check" aria-hidden />
+                    {x}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="sx-checks">
-              {t.formBenefits.map((b) => (
-                <li key={b}>
-                  <i className="fa-solid fa-check" />
-                  {b}
-                </li>
-              ))}
-            </ul>
-            <p className="sx-callline">
-              {s.callLabel} <a href="tel:+380995228560">{t.phone}</a>
-            </p>
+            <HeroShowcase projects={t.projects} u={u} from={fromPrice} />
           </div>
-          <aside className="sx-quote" aria-label={s.quoteTitle}>
-            <h2>{s.quoteTitle}</h2>
-            <p>{s.quoteLead}</p>
-            <QuickForm t={t} s={s} variant="hero" />
-          </aside>
+          <a className="hero2-scroll" href="#services" aria-label={u.scrollDown}>
+            <i className="fa-solid fa-chevron-down" aria-hidden />
+          </a>
         </section>
 
         <section className="st-section" id="services">
@@ -419,17 +628,34 @@ export default function PremiumSite() {
             <h2>{s.worksTitle}</h2>
             <p>{t.portfolioLead}</p>
           </div>
-          <div className="sx-works">
-            {t.projects.slice(0, 6).map((p) => {
+          <div className="pw">
+            {t.projects.map((p) => {
               const Tag = p.href ? 'a' : 'div';
-              const linkProps = p.href ? { href: p.href, target: '_blank', rel: 'noopener noreferrer' } : {};
+              const linkProps = p.href
+                ? { href: p.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${p.name} — ${u.openSite}` }
+                : {};
               return (
-                <Tag key={p.name} className="sx-work reveal" {...linkProps}>
-                  <div className="sx-work-img">{p.img ? <img src={p.img} alt={p.name} loading="lazy" /> : null}</div>
-                  <div className="sx-work-meta">
-                    <h3>{p.name}</h3>
+                <Tag key={p.name} className="pw-card reveal" {...linkProps}>
+                  <div className="pw-shot">
+                    <div className="pw-bar" aria-hidden>
+                      <span />
+                      <span />
+                      <span />
+                      <em>{hostOf(p.href) || p.name}</em>
+                    </div>
+                    <div className="pw-img">{p.img ? <img src={p.img} alt={p.name} loading="lazy" decoding="async" width="1200" height="750" /> : null}</div>
+                  </div>
+                  <div className="pw-meta">
+                    <div className="pw-title">
+                      <h3>{p.name}</h3>
+                      {p.tag ? <span className="pw-tag">{p.tag}</span> : null}
+                    </div>
                     {p.text ? <p>{p.text}</p> : null}
-                    {p.href ? <span>{t.viewProject} →</span> : null}
+                    {p.href ? (
+                      <span className="pw-go">
+                        {u.openSite} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden />
+                      </span>
+                    ) : null}
                   </div>
                 </Tag>
               );
@@ -464,67 +690,31 @@ export default function PremiumSite() {
             <div>
               <span className="kicker">{t.reviewsKicker}</span>
               <h2>{t.reviewsTitle}</h2>
+              {revCount ? (
+                <p className="rv-count">
+                  {revCount} {plural(revCount, u.revWord, lang)}
+                </p>
+              ) : null}
             </div>
-            <div className="pf-arrows">
-              <button
-                type="button"
-                aria-label="Prev"
-                onClick={() => setReviewIdx((i) => (i - 1 + reviews.length) % Math.max(reviews.length, 1))}
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                aria-label="Next"
-                onClick={() => setReviewIdx((i) => (i + 1) % Math.max(reviews.length, 1))}
-              >
-                →
-              </button>
-              <button type="button" className="btn-ghost" onClick={openReview}>
-                {t.leaveReview}
-              </button>
-            </div>
+            <button type="button" className="btn-outline rv-leave" onClick={openReview}>
+              <i className="fa-regular fa-pen-to-square" aria-hidden /> {t.leaveReview}
+            </button>
           </div>
-          <div className="rev-grid">
-            {visibleReviews().length ? (
-              visibleReviews().map((r, i) => (
-                <blockquote key={`${r.name}-${r.title}-${i}`} className="rev-card reveal in">
-                  {r.rating ? (
-                    <div className="rev-stars" aria-hidden>
-                      {'★'.repeat(r.rating)}
-                      {'☆'.repeat(Math.max(0, 5 - r.rating))}
-                    </div>
-                  ) : null}
-                  <p>“{r.text}”</p>
-                  <footer>
-                    <span className="rev-avatar" aria-hidden>
-                      {(r.name || 'C').slice(0, 1)}
-                    </span>
-                    <div>
-                      <strong>{r.name}</strong>
-                      <em>{r.title}</em>
-                    </div>
-                  </footer>
-                </blockquote>
-              ))
-            ) : (
-              <p className="rev-empty reveal in">{t.reviewsTitle}…</p>
-            )}
-          </div>
+          {revCount ? <RevSlider reviews={reviews} u={u} lang={lang} /> : <p className="rev-empty">{t.reviewsTitle}…</p>}
           {/* Bridge for legacy main.js renderReviews / loadReviews — keep in DOM, visually hidden */}
           <div id="reviews-container" className="sr-only" aria-hidden="true" />
         </section>
 
         <section className="st-section" id="faq">
-          <div className="sec-head reveal in">
-            <span className="kicker">FAQ</span>
-            <h2>{t.faqTitle}</h2>
-          </div>
-          <div className="faq-grid">
-            {[...t.faqItems, ...ex.faqMore].map(([q, a], i) => (
-              <FaqItem key={q} q={q} a={a} defaultOpen={i === 0} />
-            ))}
-          </div>
+          <FaqAccordion
+            items={[...t.faqItems, ...ex.faqMore]}
+            kicker={u.faqKicker}
+            title={t.faqTitle}
+            ctaTitle={u.faqCtaTitle}
+            ctaText={u.faqCtaText}
+            ctaBtn={u.faqCtaBtn}
+            onAsk={() => openOrder()}
+          />
         </section>
 
         <section className="st-section st-contact" id="contact">
@@ -571,69 +761,10 @@ export default function PremiumSite() {
               </ul>
               <p className="order-note">{t.formLead}</p>
             </aside>
-            <form id="order-form" className="order-form" onSubmit={onOrderSubmit}>
+            <div className="order-form-wrap">
               <h3 className="order-form-title">{t.leaveRequest}</h3>
-              <label>
-                <span>{t.name}</span>
-                <input
-                  id="order-name"
-                  name="name"
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                />
-              </label>
-              <label>
-                <span>{t.contact}</span>
-                <input
-                  id="order-contact"
-                  name="contact"
-                  required
-                  value={form.contact}
-                  onChange={(e) => setForm({ ...form, contact: e.target.value })}
-                />
-              </label>
-              <label>
-                <span>{t.projectType}</span>
-                <select
-                  id="order-type"
-                  name="type"
-                  value={form.type}
-                  onChange={(e) => setForm({ ...form, type: e.target.value })}
-                >
-                  {t.types.map((x) => (
-                    <option key={x} value={x}>
-                      {x}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>{t.budget}</span>
-                <select value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })}>
-                  <option value="">—</option>
-                  {t.budgetOpts.map((x) => (
-                    <option key={x} value={x}>
-                      {x}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="full">
-                <span>{t.message}</span>
-                <textarea
-                  id="order-message"
-                  name="message"
-                  rows={4}
-                  required
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                />
-              </label>
-              <button type="submit" className="btn-primary" disabled={orderBusy}>
-                {orderBusy ? t.sending : t.sendRequest}
-              </button>
-            </form>
+              <LeadForm t={t} s={s} lang={lang} variant="inline" />
+            </div>
           </div>
         </section>
       </main>
@@ -641,7 +772,7 @@ export default function PremiumSite() {
       <SiteFooter t={t} ex={ex} />
 
       <MobileBar t={t} s={s} onOrder={() => openOrder()} />
-      <OrderModal t={t} s={s} open={orderOpen} type={orderType} onClose={() => setOrderOpen(false)} />
+      <OrderModal t={t} s={s} lang={lang} open={orderOpen} type={orderType} onClose={() => setOrderOpen(false)} />
 
       <NexoraChat t={t} lang={lang} onOrder={() => openOrder()} />
 
@@ -675,7 +806,7 @@ export default function PremiumSite() {
 
       <div id="orderModal" className="sr-only" aria-hidden="true" />
       <div id="reviewModal" className="modal-backdrop" aria-hidden="true">
-        <div className="support-modal review-modal" role="dialog">
+        <div className="support-modal review-modal" role="dialog" aria-label={t.modalReview}>
           <button
             type="button"
             className="modal-x"
@@ -689,12 +820,13 @@ export default function PremiumSite() {
           </button>
           <h3>{t.modalReview}</h3>
           <p>{t.modalReviewLead}</p>
-          <div className="stars-row" aria-label="Rating">
+          <div className="stars-row" role="group" aria-label={u.revRating}>
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
                 type="button"
                 className="star active"
+                aria-label={`${n} ${u.revOf}`}
                 onClick={() => typeof window.setRating === 'function' && window.setRating(n)}
               >
                 ★
@@ -703,9 +835,15 @@ export default function PremiumSite() {
           </div>
           <input type="hidden" id="review-type" defaultValue="site" />
           <form id="review-form">
-            <input id="review-name" name="name" required placeholder={t.name} />
-            <input id="review-title" name="title" placeholder="Role / project" />
-            <textarea id="review-text" name="text" required rows={4} placeholder={t.message} />
+            <input id="review-name" name="name" required maxLength={80} placeholder={t.name} autoComplete="name" />
+            <input id="review-title" name="title" maxLength={80} placeholder={u.revRole} />
+            <textarea id="review-text" name="text" required rows={4} maxLength={600} placeholder={t.message} />
+            <div className="lf-trap" aria-hidden="true">
+              <label>
+                Website
+                <input type="text" id="review-hp" name="website" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
             <button type="submit" className="btn-primary">
               {t.send}
             </button>

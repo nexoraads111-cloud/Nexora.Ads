@@ -34,7 +34,7 @@ export const extra = {
       { icon: 'fa-screwdriver-wrench', title: 'Підтримка', text: 'Технічна підтримка й обслуговування сайтів.' },
     ],
     chipA: 'Адаптив',
-    chipB: 'UA · EN · RU',
+    chipB: 'UA · EN · SK',
     procKicker: 'Процес',
     procTitle: 'Простий і зрозумілий процес',
     procLead: 'Чотири кроки від ідеї до запуску.',
@@ -81,7 +81,7 @@ export const extra = {
       { icon: 'fa-screwdriver-wrench', title: 'Support', text: 'Technical support and website maintenance.' },
     ],
     chipA: 'Responsive',
-    chipB: 'UA · EN · RU',
+    chipB: 'UA · EN · SK',
     procKicker: 'Process',
     procTitle: 'A simple, clear process',
     procLead: 'Four steps from idea to launch.',
@@ -103,51 +103,51 @@ export const extra = {
     toTop: 'Back to top',
   },
 
-  ru: {
-    techLabel: 'Технологии',
+  sk: {
+    techLabel: 'Technológie',
     techExtra: [
-      ['fa-solid fa-mobile-screen', 'Адаптив'],
-      ['fa-solid fa-bolt', 'Скорость'],
+      ['fa-solid fa-mobile-screen', 'Responzívnosť'],
+      ['fa-solid fa-bolt', 'Rýchlosť'],
       ['fa-solid fa-palette', 'UI/UX'],
     ],
     stats: {
-      projects: ['проект', 'проекта', 'проектов', 'в портфолио'],
-      formats: ['формат', 'формата', 'форматов', 'сайтов'],
-      langs: ['язык', 'языка', 'языков', 'сайта'],
-      from: 'стартовая цена',
+      projects: ['projekt', 'projekty', 'projektov', 'v portfóliu'],
+      formats: ['formát', 'formáty', 'formátov', 'webov'],
+      langs: ['jazyk', 'jazyky', 'jazykov', 'webu'],
+      from: 'štartovacia cena',
     },
-    inclKicker: 'Что входит',
-    inclTitle: 'Всё нужное — в каждом сайте',
-    inclLead: 'Основа, на которой держится каждый наш сайт.',
+    inclKicker: 'Čo je v cene',
+    inclTitle: 'Všetko potrebné — v každom webe',
+    inclLead: 'Základ, na ktorom stojí každý náš web.',
     incl: [
-      { icon: 'fa-mobile-screen', title: 'Адаптивная вёрстка', text: 'Телефон, планшет и компьютер.' },
-      { icon: 'fa-bolt', title: 'Быстрая загрузка', text: 'Оптимизированные изображения и лёгкая структура.' },
-      { icon: 'fa-envelope-open-text', title: 'Форма заявок', text: 'Заявки приходят вам на почту или в мессенджер.' },
-      { icon: 'fa-magnifying-glass-chart', title: 'Базовое SEO', text: 'Основа для видимости сайта в поиске.' },
-      { icon: 'fa-hand-pointer', title: 'Удобство на телефоне', text: 'Сайтом легко пользоваться одной рукой.' },
-      { icon: 'fa-screwdriver-wrench', title: 'Поддержка', text: 'Техническая поддержка и обслуживание сайтов.' },
+      { icon: 'fa-mobile-screen', title: 'Responzívna štruktúra', text: 'Telefón, tablet aj počítač.' },
+      { icon: 'fa-bolt', title: 'Rýchle načítanie', text: 'Optimalizované obrázky a ľahká štruktúra.' },
+      { icon: 'fa-envelope-open-text', title: 'Formulár na dopyty', text: 'Dopyty chodia vám na e-mail alebo do messengeru.' },
+      { icon: 'fa-magnifying-glass-chart', title: 'Základné SEO', text: 'Základ pre viditeľnosť webu vo vyhľadávaní.' },
+      { icon: 'fa-hand-pointer', title: 'Pohodlie na telefóne', text: 'Web sa dá ľahko ovládať jednou rukou.' },
+      { icon: 'fa-screwdriver-wrench', title: 'Podpora', text: 'Technická podpora a údržba webov.' },
     ],
-    chipA: 'Адаптив',
-    chipB: 'UA · EN · RU',
-    procKicker: 'Процесс',
-    procTitle: 'Простой и понятный процесс',
-    procLead: 'Четыре шага от идеи до запуска.',
+    chipA: 'Responzívnosť',
+    chipB: 'UA · EN · SK',
+    procKicker: 'Postup',
+    procTitle: 'Jednoduchý a zrozumiteľný postup',
+    procLead: 'Štyri kroky od nápadu po spustenie.',
     steps: [
-      { title: 'Обсуждение', text: 'Уточняем цели, аудиторию и задачи бизнеса.' },
-      { title: 'Дизайн', text: 'Делаем структуру, визуал и мобильную версию.' },
-      { title: 'Разработка', text: 'Вёрстка, формы, скорость и тестирование.' },
-      { title: 'Запуск', text: 'Подключаем домен и сопровождаем после релиза.' },
+      { title: 'Rozhovor', text: 'Upresníme ciele, publikum a úlohy biznisu.' },
+      { title: 'Dizajn', text: 'Pripravíme štruktúru, vizuál a mobilnú verziu.' },
+      { title: 'Vývoj', text: 'Kódovanie, formuláre, rýchlosť a testovanie.' },
+      { title: 'Spustenie', text: 'Pripojíme doménu a podporujeme aj po spustení.' },
     ],
-    ctaTitle: 'Готовы начать свой сайт?',
+    ctaTitle: 'Ste pripravení začať svoj web?',
     faqMore: [
-      ['Что нужно от меня для старта?', 'Коротко о бизнесе, примеры сайтов, которые нравятся, логотип и тексты. Если текстов нет — поможем их сформулировать.'],
-      ['Будет ли сайт удобным на телефоне?', 'Да. Все сайты адаптивные: телефон, планшет и компьютер.'],
-      ['Работаете с клиентами из ЕС?', 'Да. Работаем онлайн по всей Европе: Словакия, Украина и другие страны.'],
+      ['Čo potrebujete ode mňa na začiatok?', 'Stručne o biznise, príklady webov, ktoré sa vám páčia, logo a texty. Ak texty nemáte — pomôžeme ich sformulovať.'],
+      ['Bude web pohodlný na telefóne?', 'Áno. Všetky weby sú responzívne: telefón, tablet aj počítač.'],
+      ['Pracujete s klientmi z EÚ?', 'Áno. Pracujeme online po celej Európe: Slovensko, Ukrajina a ďalšie krajiny.'],
     ],
-    footNav: 'Навигация',
-    navIncluded: 'Что входит',
-    navProcess: 'Процесс',
-    toTop: 'Наверх',
+    footNav: 'Navigácia',
+    navIncluded: 'Čo je v cene',
+    navProcess: 'Postup',
+    toTop: 'Hore',
   },
 };
 
@@ -245,11 +245,13 @@ function Count({ to, prefix = '' }) {
 }
 
 /** Склонение по числу: [одна, несколько, много, хвост]; для английского — единственное и множественное. */
-function plural(n, forms, lang) {
+export function plural(n, forms, lang) {
   const [one, few, many, tail] = forms;
   let word = many;
   if (lang === 'en') {
     word = n === 1 ? one : few;
+  } else if (lang === 'sk') {
+    word = n === 1 ? one : n >= 2 && n <= 4 ? few : many;
   } else {
     const m10 = n % 10;
     const m100 = n % 100;
@@ -378,17 +380,57 @@ export function CtaBanner({ t, ex, openOrder }) {
   );
 }
 
-/** Вопрос FAQ: раскрывается по нажатию, первый открыт по умолчанию. */
-export function FaqItem({ q, a, defaultOpen }) {
-  const [open, setOpen] = useState(Boolean(defaultOpen));
+/**
+ * FAQ: аккордеон с большими зонами нажатия, плавным раскрытием и одним открытым вопросом.
+ * Слева на широком экране — заголовок и кнопка «Задать вопрос», справа — список.
+ */
+export function FaqAccordion({ items, kicker, title, ctaTitle, ctaText, ctaBtn, onAsk }) {
+  const [open, setOpen] = useState(0);
   return (
-    <article className={`faq-card sj-faq ${open ? 'open' : ''}`}>
-      <button type="button" className="sj-faq-q" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <span>{q}</span>
-        <i className={`fa-solid ${open ? 'fa-minus' : 'fa-plus'}`} aria-hidden />
-      </button>
-      {open ? <p>{a}</p> : null}
-    </article>
+    <div className="fq">
+      <div className="fq-side reveal">
+        <span className="kicker">{kicker}</span>
+        <h2>{title}</h2>
+      </div>
+      <div className="fq-list">
+        {items.map(([q, a], i) => {
+          const isOpen = open === i;
+          return (
+            <article key={q} className={`fq-item ${isOpen ? 'open' : ''}`}>
+              <h3>
+                <button
+                  type="button"
+                  id={`fq-q-${i}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`fq-a-${i}`}
+                  onClick={() => setOpen(isOpen ? -1 : i)}
+                >
+                  <span className="fq-n" aria-hidden>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="fq-qt">{q}</span>
+                  <span className="fq-ico" aria-hidden>
+                    <i className="fa-solid fa-plus" />
+                  </span>
+                </button>
+              </h3>
+              <div id={`fq-a-${i}`} role="region" aria-labelledby={`fq-q-${i}`} className="fq-a">
+                <div>
+                  <p>{a}</p>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div className="fq-ask">
+        <b>{ctaTitle}</b>
+        <span>{ctaText}</span>
+        <button type="button" className="btn-primary" onClick={onAsk}>
+          {ctaBtn}
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -403,7 +445,7 @@ export function SiteFooter({ t, ex }) {
             <b>{t.brand}</b>
           </a>
           <p>{t.footerBlurb}</p>
-          <span className="sj-foot-langs">UA · EN · RU</span>
+          <span className="sj-foot-langs">UA · EN · SK</span>
         </div>
         <nav aria-label={ex.footNav}>
           <h4>{ex.footNav}</h4>

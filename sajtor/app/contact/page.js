@@ -2,7 +2,7 @@ import { dict } from '@/components/i18n';
 import { SAME_AS, pageGraph, ld } from '@/components/jsonld';
 
 const TITLE = 'Контакти';
-const DESCRIPTION = 'Контакти Sajtor: email, телефони, форма заявки. Відповідаємо протягом дня. UA · EN · RU.';
+const DESCRIPTION = 'Контакти Sajtor: email, телефони, форма заявки. Відповідаємо протягом дня. UA · EN · SK.';
 
 export const metadata = {
   title: TITLE,
@@ -20,7 +20,7 @@ export default function ContactPage() {
       />
       <a href="/">← Sajtor</a>
       <h1>Контакти</h1>
-      <p>Напишіть або зателефонуйте — відповідаємо протягом дня. Мови спілкування: українська, англійська, російська.</p>
+      <p>Напишіть або зателефонуйте — відповідаємо протягом дня. Мови спілкування: українська, англійська, словацька.</p>
 
       <h2>Зв’язок</h2>
       <ul>

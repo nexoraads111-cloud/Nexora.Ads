@@ -9,7 +9,7 @@ export const WEBSITE_ID = `${SITE}/#website`;
 // Реальные профили. Добавляйте сюда новые ссылки (Telegram-канал, LinkedIn и т.д.), когда они появятся.
 export const SAME_AS = ['https://instagram.com/vladislav.ads'];
 
-const LANGS = ['Ukrainian', 'English', 'Russian'];
+const LANGS = ['Ukrainian', 'English', 'Slovak'];
 
 export const organizationNode = {
   '@type': ['Organization', 'ProfessionalService'],
@@ -34,7 +34,7 @@ export const organizationNode = {
     { '@type': 'Country', name: 'Ukraine' },
     { '@type': 'Continent', name: 'Europe' },
   ],
-  knowsLanguage: ['uk', 'en', 'ru'],
+  knowsLanguage: ['uk', 'en', 'sk'],
   contactPoint: [
     {
       '@type': 'ContactPoint',
@@ -54,7 +54,7 @@ export const websiteNode = {
   url: `${SITE}/`,
   name: 'Sajtor',
   publisher: { '@id': ORG_ID },
-  inLanguage: ['uk', 'en', 'ru'],
+  inLanguage: ['uk', 'en', 'sk'],
 };
 
 /** Общий граф для всех страниц (layout). */

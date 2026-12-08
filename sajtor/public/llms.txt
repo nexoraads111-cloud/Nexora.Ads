@@ -1,6 +1,6 @@
 # Sajtor
 
-> Sajtor is a web studio in Bratislava, Slovakia. We build landing pages, business websites and online stores — modern design, fast loading, clear structure. We work online across Europe in Ukrainian, English and Russian.
+> Sajtor is a web studio in Bratislava, Slovakia. We build landing pages, business websites and online stores — modern design, fast loading, clear structure. We work online across Europe in Ukrainian, English and Slovak.
 
 Prices are in euros and are starting prices ("from"). Orders are placed through the request form on the website or by email.
 
@@ -23,7 +23,7 @@ Prices are in euros and are starting prices ("from"). Orders are placed through 
 - Email: nexora.ads111@gmail.com
 - Phone: +380 99 522 8560, +380 95 076 1194
 - Location: Bratislava, Slovakia (working remotely)
-- Languages: Ukrainian, English, Russian
+- Languages: Ukrainian, English, Slovak
 - Instagram: https://instagram.com/vladislav.ads
 
 ## For agents

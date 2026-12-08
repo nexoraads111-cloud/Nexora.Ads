@@ -19,7 +19,7 @@ const MATCHERS = [
 const WORDS = {
   uk: { from: 'від ', order: 'Замовити', orderFor: 'Замовити за ', custom: 'Договірна' },
   en: { from: 'from ', order: 'Order', orderFor: 'Order for ', custom: 'Custom quote' },
-  ru: { from: 'от ', order: 'Заказать', orderFor: 'Заказать за ', custom: 'Договорная' },
+  sk: { from: 'od ', order: 'Objednať', orderFor: 'Objednať za ', custom: 'Podľa dohody' },
 };
 
 /** В студии нет рекламных услуг: такая позиция из приложения на сайт не попадает. */
