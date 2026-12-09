@@ -31,7 +31,7 @@ export default function ContactPage() {
           Телефон: <a href="tel:+380995228560">{t.phone}</a>
         </li>
         <li>
-          Телефон: <a href="tel:+380950761194">{t.phone2}</a>
+          Телефон: <a href="tel:+421950761194">{t.phone2}</a>
         </li>
         {SAME_AS.map((u) => (
           <li key={u}>

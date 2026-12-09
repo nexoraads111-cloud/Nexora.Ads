@@ -22,7 +22,7 @@ export const organizationNode = {
   logo: `${SITE}/Public/Image/apple-touch-icon-57x57.png`,
   image: `${SITE}/Public/Image/og-sajtor.png`,
   email: 'nexora.ads111@gmail.com',
-  telephone: ['+380995228560', '+380950761194'],
+  telephone: ['+380995228560', '+421950761194'],
   priceRange: '€100+',
   address: {
     '@type': 'PostalAddress',

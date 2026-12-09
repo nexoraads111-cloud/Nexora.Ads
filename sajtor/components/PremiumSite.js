@@ -746,10 +746,10 @@ export default function PremiumSite() {
                 <b>{t.phone}</b>
               </span>
             </a>
-            <a className="contact-chip" href="tel:+380950761194">
+            <a className="contact-chip" href="tel:+421950761194">
               <i className="fa-solid fa-phone" />
               <span>
-                <small>UA</small>
+                <small>SK</small>
                 <b>{t.phone2}</b>
               </span>
             </a>
