@@ -92,6 +92,7 @@ export default function RootLayout({ children }) {
         />
         <link href="/css/premium.css" rel="stylesheet" />
         <link href="/css/sajtor-v2.css" rel="stylesheet" />
+        <link href="/css/sajtor-mobile.css" rel="stylesheet" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(siteGraph) }} />
       </head>
       <body className="nx-premium nx-studio">

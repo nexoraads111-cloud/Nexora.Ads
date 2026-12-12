@@ -1,0 +1,433 @@
+/* ======================================================================
+   Sajtor — телефонная версия (до 760 px). Подключается последней, после
+   premium.css и sajtor-v2.css, и переопределяет их мобильные правила.
+   Принципы: страница короче (цены, проекты, этапы листаются вбок), все нажимаемые
+   элементы не меньше 44 px, форма заявки выше пользы-блока, нижняя панель
+   появляется после первого экрана и не мешает вводу, чат не перекрывает текст.
+   Тексты и десктопная версия не менялись.
+   ====================================================================== */
+@media (max-width: 760px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body.nx-studio {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  a,
+  button,
+  summary,
+  label,
+  select {
+    touch-action: manipulation;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: rgba(168, 85, 247, 0.18);
+  }
+
+  /* ---------- шапка и меню: крупные кнопки ---------- */
+  .st-actions {
+    gap: 8px;
+  }
+  .lm-btn {
+    height: 44px;
+    padding: 0 12px;
+  }
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+  .st-burger {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+  .st-nav {
+    max-height: calc(100vh - var(--bar-h) - 20px);
+    max-height: calc(100dvh - var(--bar-h) - 20px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* ---------- ритм секций ---------- */
+  .st-section {
+    padding: 42px 16px 0;
+  }
+  .sec-head {
+    margin-bottom: 18px;
+  }
+  .sec-head h2 {
+    font-size: clamp(1.55rem, 6.6vw, 1.95rem);
+    line-height: 1.15;
+  }
+  .sec-head p {
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+  .kicker {
+    font-size: 0.8rem;
+  }
+
+  /* ---------- цены: карточки листаются пальцем вбок ---------- */
+  .svc-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 4px 16px 14px;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .svc-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .svc-card {
+    flex: 0 0 80%;
+    max-width: 330px;
+    scroll-snap-align: start;
+    padding: 20px 18px 18px;
+    gap: 8px;
+  }
+  .svc-card:hover {
+    transform: none;
+  }
+  .svc-card .price {
+    font-size: 1.5rem;
+  }
+  .svc-card ul {
+    gap: 7px;
+  }
+  .sx-help {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .sx-help-actions .btn-outline {
+    min-height: 48px;
+  }
+
+  /* ---------- «что входит»: плотная сетка 2 в ряд ---------- */
+  .sx-incl {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sx-incl li {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .sx-incl-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .sx-incl b {
+    font-size: 0.95rem;
+    line-height: 1.25;
+    margin-bottom: 4px;
+  }
+  .sx-incl li > div > span {
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  /* ---------- «чому ми»: компактные строки с иконкой слева ---------- */
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .why-card {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 14px;
+    align-items: start;
+    padding: 14px 16px;
+    border-radius: 18px;
+  }
+  .why-card .why-ico {
+    grid-row: 1 / span 2;
+    margin: 0;
+    width: 44px;
+    height: 44px;
+  }
+  .why-card h3 {
+    grid-column: 2;
+    margin: 0 0 4px;
+    font-size: 1rem;
+  }
+  .why-card p {
+    grid-column: 2;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  /* ---------- этапы работы: вертикальная лента ---------- */
+  .sj-steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sj-step {
+    padding: 14px 16px 14px 72px;
+    border-radius: 18px;
+    min-height: 72px;
+  }
+  .sj-step:not(:last-child)::after {
+    display: none;
+  }
+  .sj-step:hover {
+    transform: none;
+  }
+  .sj-step-num {
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    margin: 0;
+    font-size: 1.9rem;
+  }
+  .sj-step h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+  }
+  .sj-step p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  /* ---------- призыв к действию ---------- */
+  .sj-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+  .sj-cta .btn-primary {
+    width: 100%;
+    min-height: 52px;
+    justify-content: center;
+  }
+
+  /* ---------- портфолио и отзывы ---------- */
+  .pw-tag {
+    font-size: 0.75rem;
+  }
+  .pw-card {
+    flex-basis: 84%;
+  }
+
+  /* ---------- контакты и форма: форма выше, плюсы ниже ---------- */
+  .contact-clean {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .contact-chip {
+    min-height: 60px;
+    padding: 10px 14px;
+    border-radius: 16px;
+  }
+  .contact-chip:hover {
+    transform: none;
+  }
+  .contact-chip i {
+    width: 38px;
+    height: 38px;
+  }
+  .contact-chip b {
+    font-size: 0.98rem;
+    overflow-wrap: anywhere;
+  }
+  .order-panel {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .order-benefits {
+    border-right: 0;
+    border-top: 1px solid var(--edge);
+    padding: 18px 16px;
+  }
+  .order-benefits ul {
+    gap: 8px;
+  }
+  .order-benefits li {
+    font-size: 0.88rem;
+  }
+  .order-form-wrap {
+    padding: 20px 16px 22px;
+  }
+  .lf-consent {
+    font-size: 0.8rem;
+  }
+
+  /* ---------- подвал: компактно, ссылки от 44 px ---------- */
+  .st-footer {
+    padding: 34px 16px 104px;
+  }
+  .sj-foot-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+  }
+  .sj-foot-grid > .foot-brand {
+    grid-column: 1 / -1;
+  }
+  .sj-foot-grid > nav:nth-of-type(1) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  .sj-foot-grid > nav:nth-of-type(1) h4 {
+    grid-column: 1 / -1;
+  }
+  .sj-foot-grid > nav:nth-of-type(1) a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .sj-foot-grid > nav:nth-of-type(2) {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sj-foot-grid > nav:nth-of-type(2) h4 {
+    flex: 1 1 100%;
+  }
+  .sj-foot-grid > nav:nth-of-type(2) a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+  }
+  .sj-foot-grid > .foot-contacts {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+  .sj-foot-grid > .foot-contacts h4 {
+    flex: 1 1 100%;
+  }
+  .sj-foot-grid > .foot-contacts a {
+    display: flex;
+    align-items: center;
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+  .sj-foot-grid > .foot-contacts a:nth-child(n + 6) {
+    flex: 0 1 auto;
+  }
+  .sj-foot-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .sj-top {
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  /* ---------- нижняя панель: заказать, Telegram, позвонить ---------- */
+  .sx-mobbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    transform: translateY(calc(100% + 8px));
+    transition: transform 0.28s var(--ease);
+    pointer-events: none;
+  }
+  .sx-mobbar.show {
+    transform: none;
+    pointer-events: auto;
+  }
+  .sx-mobbar .btn-primary {
+    flex: 1;
+    min-height: 48px;
+    padding: 0 14px;
+    font-size: 1rem;
+  }
+  .sx-mobbar .sx-call,
+  .sx-mobbar .sx-tg {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--soft);
+    font-size: 1.05rem;
+  }
+
+  /* ---------- чат: маленькая кнопка, окно почти на весь экран ---------- */
+  .nxc {
+    right: 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    transition: bottom 0.28s var(--ease);
+  }
+  body.sx-bar-on .nxc {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  .nxc-fab {
+    width: 48px;
+    height: 48px;
+    font-size: 1.05rem;
+  }
+  .nxc.open {
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+  .nxc.open .nxc-panel {
+    width: 100%;
+    height: min(76vh, 600px);
+    height: min(76dvh, 600px);
+  }
+  .nxc.open .nxc-fab {
+    display: none;
+  }
+  .nxc-x {
+    width: 44px;
+    height: 44px;
+  }
+  .nxc-chips button {
+    min-height: 36px;
+    font-size: 0.84rem;
+  }
+  .nxc-form input {
+    font-size: 16px;
+  }
+  .nxc-form button {
+    width: 44px;
+    height: 44px;
+  }
+  .toast {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 360px) {
+  .st-actions {
+    gap: 6px;
+  }
+  .svc-card {
+    flex-basis: 86%;
+  }
+  .sx-incl {
+    grid-template-columns: 1fr;
+  }
+}

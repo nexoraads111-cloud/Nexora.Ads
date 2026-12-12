@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import LeadForm from '@/components/LeadForm';
+import { TELEGRAM_URL } from '@/components/jsonld';
 
 /**
  * Продающие блоки Sajtor: тексты первого экрана, окно заказа, «что входит», мобильная панель.
@@ -171,11 +172,57 @@ export function IncludedGrid({ ex }) {
 
 /** Панель внизу экрана на телефоне: заказать или позвонить одним касанием. */
 export function MobileBar({ t, s, onOrder }) {
+  // Панель появляется после первого экрана (там своя кнопка «Замовити сайт»), прячется,
+  // пока на экране форма заявки или открыта клавиатура, и сдвигает кнопку чата (класс на body).
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    let formVisible = false;
+    let typing = false;
+    const update = () => setShow(window.scrollY > window.innerHeight * 0.6 && !formVisible && !typing);
+    const panel = document.getElementById('order-panel');
+    let io;
+    if (panel && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          formVisible = entry.isIntersecting;
+          update();
+        },
+        { threshold: 0.15 },
+      );
+      io.observe(panel);
+    }
+    const onFocus = (e) => {
+      typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '');
+      update();
+    };
+    const onBlur = () => {
+      typing = false;
+      update();
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    document.addEventListener('focusin', onFocus);
+    document.addEventListener('focusout', onBlur);
+    update();
+    return () => {
+      io?.disconnect();
+      window.removeEventListener('scroll', update);
+      document.removeEventListener('focusin', onFocus);
+      document.removeEventListener('focusout', onBlur);
+    };
+  }, []);
+  useEffect(() => {
+    document.body.classList.toggle('sx-bar-on', show);
+    return () => document.body.classList.remove('sx-bar-on');
+  }, [show]);
+
   return (
-    <div className="sx-mobbar">
+    <div className={`sx-mobbar ${show ? 'show' : ''}`}>
       <button type="button" className="btn-primary" onClick={onOrder}>
         {t.orderSite}
       </button>
+      <a className="sx-tg" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+        <i className="fa-brands fa-telegram" />
+      </a>
       <a className="sx-call" href={PHONE_TEL} aria-label={s.call}>
         <i className="fa-solid fa-phone" />
       </a>
