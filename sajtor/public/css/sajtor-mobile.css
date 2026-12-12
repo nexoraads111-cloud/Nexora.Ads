@@ -44,6 +44,15 @@
     height: 44px;
     border-radius: 14px;
   }
+  .st-logo {
+    min-height: 44px;
+  }
+  .st-bar.scrolled {
+    background: rgba(8, 6, 16, 0.92);
+  }
+  body.nx-studio.nx-light .st-bar.scrolled {
+    background: rgba(247, 244, 255, 0.95);
+  }
   .st-nav {
     max-height: calc(100vh - var(--bar-h) - 20px);
     max-height: calc(100dvh - var(--bar-h) - 20px);
@@ -266,7 +275,7 @@
 
   /* ---------- подвал: компактно, ссылки от 44 px ---------- */
   .st-footer {
-    padding: 34px 16px 104px;
+    padding: 34px 16px 132px;
   }
   .sj-foot-grid {
     grid-template-columns: 1fr 1fr;
@@ -427,6 +436,15 @@
   }
   .toast {
     bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  /* пока открыто меню, нижняя панель и чат-кнопка не мешают */
+  html.nav-open .sx-mobbar {
+    transform: translateY(calc(100% + 8px));
+    pointer-events: none;
+  }
+  html.nav-open .nxc:not(.open) {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
