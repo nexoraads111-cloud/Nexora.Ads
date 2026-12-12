@@ -178,7 +178,10 @@ export function MobileBar({ t, s, onOrder }) {
   useEffect(() => {
     let formVisible = false;
     let typing = false;
-    const update = () => setShow(window.scrollY > window.innerHeight * 0.6 && !formVisible && !typing);
+    const update = () => {
+      setShow(window.scrollY > window.innerHeight * 0.6 && !formVisible && !typing);
+      document.body.classList.toggle('sx-hide-fab', formVisible || typing);
+    };
     const panel = document.getElementById('order-panel');
     let io;
     if (panel && 'IntersectionObserver' in window) {
@@ -208,6 +211,7 @@ export function MobileBar({ t, s, onOrder }) {
       window.removeEventListener('scroll', update);
       document.removeEventListener('focusin', onFocus);
       document.removeEventListener('focusout', onBlur);
+      document.body.classList.remove('sx-hide-fab');
     };
   }, []);
   useEffect(() => {
