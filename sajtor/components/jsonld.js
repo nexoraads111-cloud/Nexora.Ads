@@ -7,7 +7,8 @@ export const ORG_ID = `${SITE}/#organization`;
 export const WEBSITE_ID = `${SITE}/#website`;
 
 // Реальные профили. Добавляйте сюда новые ссылки (Telegram-канал, LinkedIn и т.д.), когда они появятся.
-export const SAME_AS = ['https://instagram.com/vladislav.ads'];
+export const TELEGRAM_URL = 'https://t.me/sajtorweb';
+export const SAME_AS = ['https://instagram.com/vladislav.ads', TELEGRAM_URL];
 
 const LANGS = ['Ukrainian', 'English', 'Slovak'];
 

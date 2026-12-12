@@ -35,7 +35,7 @@ export default function ContactPage() {
         </li>
         {SAME_AS.map((u) => (
           <li key={u}>
-            Instagram:{' '}
+            {u.includes('t.me') ? 'Telegram' : 'Instagram'}:{' '}
             <a href={u} rel="me noopener" target="_blank">
               {u.replace('https://', '')}
             </a>

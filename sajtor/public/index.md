@@ -33,6 +33,7 @@ Yes. We work online across Europe: Slovakia, Ukraine and other countries.
 
 - Email: nexora.ads111@gmail.com
 - Phone: +380 99 522 8560, +421 950 761 194
+- Telegram: https://t.me/sajtorweb
 - Location: Bratislava, Slovakia
 - Request form: https://sajtor.com/#contact
 

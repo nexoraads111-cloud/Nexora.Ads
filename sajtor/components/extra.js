@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { TELEGRAM_URL } from '@/components/jsonld';
 
 /**
  * Дополнительные разделы сайта Sajtor: технологии, цифры из реальных данных, «что входит»,
@@ -472,6 +473,9 @@ export function SiteFooter({ t, ex }) {
           <a href={`mailto:${t.email}`}>{t.email}</a>
           <a href="tel:+380995228560">{t.phone}</a>
           <a href="tel:+421950761194">{t.phone2}</a>
+          <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+            Telegram
+          </a>
           <a href="/about/">{t.nav.about}</a>
           <a href="/contact/">{t.nav.contact}</a>
           <a href="/privacy/">{t.privacy}</a>

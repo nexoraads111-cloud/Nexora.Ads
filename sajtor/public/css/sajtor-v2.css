@@ -1585,3 +1585,24 @@ body.nx-studio.nx-light .sx-mobbar {
     transition: none !important;
   }
 }
+
+/* Блок «Не знаєте, що обрати?»: две кнопки (Telegram и заявка) */
+.sx-help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.sx-help-actions .btn-outline {
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .sx-help-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .sx-help-actions .btn-outline {
+    justify-content: center;
+  }
+}

@@ -8,6 +8,7 @@ import { extra, plural, ScrollProgress, ProcessSection, CtaBanner, FaqAccordion,
 import { sales, OrderModal, IncludedGrid, MobileBar } from '@/components/sales';
 import { ui } from '@/components/ui';
 import LeadForm from '@/components/LeadForm';
+import { TELEGRAM_URL } from '@/components/jsonld';
 
 const MONO_URL = 'https://send.monobank.ua/jar/A5b5mA3d2';
 const IBAN = 'SK60 0200 0000 0050 2575 0257';
@@ -621,9 +622,15 @@ export default function PremiumSite() {
               <b>{s.helpTitle}</b>
               <span>{s.helpText}</span>
             </div>
-            <button type="button" className="btn-outline" onClick={() => openOrder()}>
-              {s.helpBtn}
-            </button>
+            <div className="sx-help-actions">
+              <a className="btn-outline" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+                <i className="fa-brands fa-telegram" />
+                {s.helpTg}
+              </a>
+              <button type="button" className="btn-outline" onClick={() => openOrder()}>
+                {s.helpBtn}
+              </button>
+            </div>
           </div>
         </section>
 
@@ -737,6 +744,13 @@ export default function PremiumSite() {
               <span>
                 <small>Email</small>
                 <b>{t.email}</b>
+              </span>
+            </a>
+            <a className="contact-chip" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+              <i className="fa-brands fa-telegram" />
+              <span>
+                <small>Telegram</small>
+                <b>@sajtorweb</b>
               </span>
             </a>
             <a className="contact-chip" href="tel:+380995228560">
